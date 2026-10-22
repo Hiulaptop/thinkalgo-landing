@@ -1,6 +1,6 @@
 # AGENTS.md — Luật làm việc cho agent
 
-Đọc toàn bộ file này **trước khi làm bất kỳ việc gì**. Đọc thêm [`design.md`](./design.md) trước khi đụng tới UI.
+Đọc toàn bộ file này **trước khi làm bất kỳ việc gì**. Đọc thêm [`design.md`](./design.md) trước khi đụng tới UI — **đặc biệt §5 "Bố cục một màn hình & khoảng cách", là luật bắt buộc** (xem §3 bên dưới).
 
 ## 0. Thông tin repo
 
@@ -69,6 +69,13 @@ Với mọi thay đổi có UI (section mới, đổi layout, đổi animation �
 3. Triển khai **chính xác** theo bản vẽ đã approve — không tự thêm/bớt/đổi khoảng cách, màu, copy, thứ tự, hiệu ứng. Muốn đổi → vẽ lại, xin approve lại.
 4. Sau khi làm, đối chiếu kết quả với bản vẽ (chụp screenshot bằng Playwright/Chromium có sẵn nếu cần) và báo lệch nếu có.
 
+### 3.1 Bố cục một màn hình & khoảng cách (bắt buộc, nguồn: [`design.md` §5](./design.md))
+
+- **Mỗi chương/beat phải nằm gọn trong một màn hình** (`safe-h` = `100svh` − thanh điều hướng − thanh Zalo dưới mobile) trên desktop và mobile dọc; không có dòng nào (kể cả "Cuộn để biết thêm", gợi ý Zalo) bị cắt hoặc bị thanh cố định che. Nội dung nhiều → chia thêm beat/tab/accordion, không nhồi.
+- **Chữ không được dính hoặc chồng** lên thẻ, nút, icon, mascot, nút Zalo, thanh cố định; tuân thang khoảng cách tối thiểu ở `design.md` §5.5.
+- Wireframe phải vẽ khung `safe-h` (`design.md` §5.6) và được duyệt trước khi làm.
+- Trước khi báo xong UI, chạy checklist `design.md` §5.7 (6 kích thước: 1920×1080, 1366×768, 1280×720, 390×844, 375×667, 360×640), báo số đo và ảnh. Chưa đạt thì nói rõ, không báo "xong".
+
 ## 4. Commit convention
 
 Dùng [Conventional Commits](https://www.conventionalcommits.org/):
@@ -95,6 +102,6 @@ Dùng [Conventional Commits](https://www.conventionalcommits.org/):
 
 ## 6. Phong cách & phạm vi
 
-- Landing page theo `design.md` (Scroll-Storytelling). Mọi section phải phục vụ mạch kể chuyện.
+- Landing page theo `design.md` (Playful Friendly × Scroll-Storytelling, gồm luật bố cục một màn hình §5). Mọi section phải phục vụ mạch kể chuyện.
 - Làm đúng yêu cầu, không mở rộng phạm vi. Tôn trọng `prefers-reduced-motion`, hiệu năng (tránh layout thrash, dọn ticker/WebGL/canvas) và accessibility.
 - Báo cáo trung thực: việc nào chưa làm/chưa xác nhận thì nói rõ.

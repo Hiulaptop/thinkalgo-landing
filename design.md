@@ -14,6 +14,7 @@ Landing page **kể một câu chuyện qua cuộn trang**: người dùng cuộ
 4. **Cấu trúc kể chuyện:** Mở đầu (hook) → Vấn đề → Bước ngoặt → Giải pháp → Bằng chứng → Lời kêu gọi (CTA).
 5. **Hiệu ứng phục vụ nội dung.** Không hiệu ứng trang trí vô nghĩa.
 6. **Luôn có đường lui:** `prefers-reduced-motion` hiển thị nội dung tĩnh, đầy đủ ý nghĩa.
+7. **Một chương (một beat) = một màn hình, và chữ không bao giờ dính nhau.** Xem §5, đây là luật bắt buộc.
 
 ## 2. Vai trò công nghệ
 
@@ -126,6 +127,104 @@ Mục tiêu: trong **3 giây đầu** người xem muốn cuộn tiếp.
 - Không dark pattern, không đếm ngược gây áp lực, không thu thập dữ liệu cá nhân ngoài mức cần thiết.
 - Nếu có form/CTA thu thập thông tin: cần cân nhắc quy định về dữ liệu trẻ vị thành niên (xác nhận với nguồn pháp lý chính thống) và có thể cần phụ huynh đồng ý — chốt trong OpenSpec change tương ứng.
 
-## 5. Quy trình cho mỗi section
+## 5. Bố cục một màn hình & khoảng cách (BẮT BUỘC)
 
-`/opsx:propose` → vẽ wireframe + storyboard các beat trong `design.md` của change → **user approve** → `/opsx:apply` → đối chiếu với bản vẽ.
+Luật này ưu tiên cao hơn mọi chi tiết thẩm mỹ khác. Mọi UI mới hoặc sửa đều phải qua checklist §5.7 trước khi báo xong.
+
+### 5.1 Vùng an toàn (safe viewport)
+
+Người dùng chỉ thấy phần màn hình **không bị thanh cố định che**. Định nghĩa:
+
+```
+safe-h = 100svh − chiều cao thanh điều hướng trên − chiều cao thanh Zalo dưới (chỉ mobile, gồm safe-area)
+```
+
+- Khai báo thành biến CSS dùng chung (`--nav-h`, `--bar-h`, `--safe-h`), không gõ số cứng rải rác.
+- Thanh Zalo dưới (mobile) và nút nổi Zalo (desktop) là phần tử cố định: **nội dung chữ/nút không được nằm sau chúng**.
+- Mỗi anchor chương phải căn đầu chương ngay dưới thanh điều hướng (`scroll-margin-top: var(--nav-h)`).
+
+### 5.2 Một chương (hoặc một beat) nằm gọn trong một màn hình
+
+- Mỗi chương, và **mỗi beat của chương pin**, phải hiển thị **đầy đủ** trong `safe-h`: không phải cuộn thêm để đọc hết, không có dòng nào bị cắt/che ở đáy, kể cả dòng "Cuộn để biết thêm" và gợi ý Zalo cuối chương.
+- Chiều cao chương: `height: var(--safe-h)` (hoặc `min-height` kèm kiểm soát nội dung để không tràn). Nội dung được căn trong vùng đó, đáy có đệm tối thiểu **16px** (mobile) / **24px** (desktop).
+- Cỡ chữ, icon, khoảng cách co theo chiều cao màn hình (`clamp()` theo `svh`), không dùng cỡ cố định làm tràn màn thấp.
+- **Nội dung quá nhiều thì chia thêm beat, không nhồi.** Cách chia: nhiều beat pin + scrub, tab, accordion, carousel vuốt ngang, "xem thêm". Cấm giải quyết bằng cách thu nhỏ chữ dưới mức đọc được.
+- Ngoại lệ duy nhất: danh sách tự nhiên dài do người dùng chủ động mở (FAQ mở rộng, giáo án đầy đủ) — phần *đóng* mặc định vẫn phải vừa một màn hình.
+
+**Ngân sách nội dung mỗi màn:**
+
+| Thành phần | Tối đa |
+| --- | --- |
+| Tiêu đề | 1 (≤ 2 dòng trên mobile, ≤ 3 dòng trên desktop) |
+| Khối nội dung (thẻ/bước/ô) | 3–4 (mobile: tối đa 3 hoặc xếp thành carousel/tab) |
+| Dòng chữ hỗ trợ | ≤ 2 dòng |
+| Hàng CTA/Zalo | 1 |
+| Tương tác chính (câu đố, form) | 1 |
+
+### 5.3 Thiết bị chuẩn để kiểm tra
+
+| Loại | Kích thước | Ghi chú |
+| --- | --- | --- |
+| Desktop | 1920×1080, 1366×768, 1280×720 | 1280×720 là ca khó nhất |
+| Mobile dọc | 390×844, 375×667, 360×640 | 360×640 / 375×667 là ca khó nhất |
+
+Một chương đạt khi vừa `safe-h` ở **cả 6 kích thước**. Mobile ngang không phải mục tiêu thiết kế nhưng trang không được vỡ.
+
+### 5.4 Chương pin
+
+- Beat cuối của chương pin phải đọc được đầy đủ trong `safe-h` **trước khi** chương nhả pin; chiều dài pin đủ để đọc (không cắt ngang một beat).
+- Nội dung pin không được cao hơn khung pin. Nếu cao hơn → thêm beat, không tăng chiều cao khung.
+
+### 5.5 Khoảng cách (spacing): chữ không dính vào thành phần khác
+
+Dùng thang 4/8 px (4, 8, 12, 16, 24, 32, 48, 64). Tối thiểu:
+
+| Quan hệ | Mobile | Desktop |
+| --- | --- | --- |
+| Tiêu đề → nội dung | 16px | 24px |
+| Giữa hai khối/thẻ | 16px | 24px |
+| Chữ → mép thẻ/viền/pill (padding trong) | 16px | 20px |
+| Giữa hai nút | 12px | 16px |
+| Icon → chữ cạnh nó | 8px | 12px |
+| Chữ → nút bấm gần nhất | 16px | 24px |
+| Chữ → mép màn hình | 16px | 24px |
+| Chữ → mascot/hình minh hoạ | 16px | 24px |
+
+Quy tắc:
+- **Cấm** chữ chạm hoặc chồng lên thẻ, nút, icon, mascot, nút nổi Zalo, thanh cố định. Các bounding box của chữ và của thành phần khác không được giao nhau.
+- Nền động và trang trí (bóng Matter.js, nét nguệch ngoạc, hạt, mascot) chỉ nằm **vùng không có chữ**, hoặc nằm **dưới** chữ và không làm chữ mất độ tương phản (§4.2). Nếu cần đặt chữ trên nền rối, chữ phải nằm trên pill/thẻ có nền đặc.
+- **Cấm** margin âm để chồng chữ. Chồng mép giữa hai chương (bo góc) chỉ là đệm nền: `padding-top` của chương dưới ≥ độ chồng + 24px.
+- Khoảng cách giữa các khối trong cùng một màn phải đều theo thang trên, không "chừa tuỳ hứng". Khi màn thấp, co khoảng cách theo `clamp()` nhưng không xuống dưới mức tối thiểu của mobile.
+- Nút nổi Zalo (desktop) cách nội dung/nút bấm khác tối thiểu 24px; nội dung tương tác không đặt ở góc phải dưới.
+
+### 5.6 Hệ quả cho bản vẽ
+
+Mọi wireframe trong OpenSpec change phải **vẽ khung `safe-h`** và cho thấy nội dung nằm trọn trong đó ở ít nhất: desktop 1280×720 và mobile 360×640. Trạng thái đầu/giữa/cuối của mỗi beat đều phải vừa khung. Wireframe không thể hiện điều này thì chưa đủ để duyệt.
+
+### 5.7 Checklist trước khi báo xong (kiểm tra thủ công bằng Playwright/Chromium, không tạo file test)
+
+Với từng chương × 6 kích thước ở §5.3:
+1. Chụp ảnh màn hình đầu chương và từng beat; xem bằng mắt.
+2. Đo: chiều cao nội dung ≤ `safe-h` (không có `scrollHeight` > khung); không phần tử chữ nào nằm sau thanh cố định.
+3. Đo: không có hai bounding box chữ/thành phần giao nhau ngoài ý đồ (trừ nền trang trí cho phép ở §5.5).
+4. Dòng "Cuộn để biết thêm" và gợi ý Zalo cuối chương nhìn thấy đầy đủ.
+5. Báo cáo số đo và ảnh cho người dùng; chương nào không đạt thì nói rõ, không báo "xong".
+
+### 5.8 Tình trạng đã biết (đo trên bản `landing-structure`, chưa đạt)
+
+Chiều cao nội dung vượt `safe-h` (≈ 700px trên 1366×768, ≈ 500px trên 360×640):
+
+| Chương | Desktop 1366×768 | Mobile 390×844 |
+| --- | --- | --- |
+| Hook | vượt (≈ 1196px) | vượt (≈ 1126px) |
+| Hành trình | đạt (≈ 537px) | vượt (≈ 930px) |
+| Lộ trình | vượt (≈ 972px) | vượt (≈ 1171px) |
+| Giảng viên | vượt (≈ 1168px) | vượt (≈ 1188px) |
+| Phụ huynh | vượt (≈ 820px) | vượt (≈ 1583px) |
+| Đăng ký | vượt (≈ 934px) | vượt (≈ 1174px) |
+
+Các chương pin (Vấn đề, Bước ngoặt, Một buổi học) cũng có nguy cơ bị cắt đáy trên màn thấp. Ngoài ra chữ dính vào mascot, bóng nền và nút Zalo ở nhiều chương. Việc sửa phải đi qua một OpenSpec change riêng (vẽ lại bố cục theo §5.6, được duyệt rồi mới làm).
+
+## 6. Quy trình cho mỗi section
+
+`/opsx:propose` → vẽ wireframe + storyboard các beat trong `design.md` của change (có khung `safe-h`, §5.6) → **user approve** → `/opsx:apply` → đối chiếu với bản vẽ **và chạy checklist §5.7**.
