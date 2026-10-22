@@ -22,11 +22,11 @@ export function Journeys({ c }: { c: J }) {
         <div className="w-full max-w-4xl">
           <Carousel label={c.title} perView={2}>
             {c.items.map((it, i) => (
-              <article key={it.id} data-reveal className="card flex h-full flex-col items-start gap-2 p-4 text-left transition-transform duration-300 hover:-translate-y-1 md:gap-3 md:p-6">
-                <span className={`grid h-14 w-14 place-items-center rounded-2xl border-[3px] border-cocoa md:h-16 md:w-16 ${i % 2 ? "bg-aqua" : "bg-sun-500"}`}><Icon name={it.icon} size={32} /></span>
+              <article key={it.id} data-reveal className="card c-tight flex h-full flex-col items-start gap-2 p-4 text-left transition-transform duration-300 hover:-translate-y-1 md:gap-3 md:p-6">
+                <span className={`c-hide grid h-14 w-14 place-items-center rounded-2xl border-[3px] border-cocoa md:h-16 md:w-16 ${i % 2 ? "bg-aqua" : "bg-sun-500"}`}><Icon name={it.icon} size={32} /></span>
                 <h3 className="text-2xl font-extrabold md:text-3xl">{it.title}</h3>
                 <p className="t-lead">{it.summary}</p>
-                <p className="text-base opacity-80">{it.ages}</p>
+                <p className="c-hide text-base opacity-80">{it.ages}</p>
                 <Button variant="ghost" icon="chevron" className="mt-1 !py-2" aria-haspopup="dialog" onClick={() => setOpen(it.id)}>{c.openLabel}</Button>
               </article>
             ))}

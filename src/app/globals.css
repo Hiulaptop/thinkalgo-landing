@@ -137,3 +137,15 @@ dialog.sheet::backdrop { background: rgb(77 42 0 / .55); }
   .btn:hover { transform: none; box-shadow: 0 5px 0 var(--cocoa-900); background-color: color-mix(in srgb, var(--btn-bg) 85%, white); }
   .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--cocoa-900); }
 }
+
+/* ---------- Compact tier: short windows (browser chrome eats 100–120px), any width ----------
+   Unlayered on purpose: beats Tailwind utilities. Cuts secondary content, never text size. design.md §5.3. */
+@media (max-height: 700px) {
+  .beat { padding-top: 12px; padding-bottom: 16px; }
+  .beat-inner { gap: 22px; } /* ≈ 16px visible after the 6px shadow */
+  .zalo-hint, .c-hide { display: none !important; } /* the floating / bottom Zalo button stays */
+  .c-tight { padding: 12px !important; gap: 8px !important; }
+  .c-row { flex-direction: row !important; align-items: center !important; }
+  .c-field { min-height: 44px !important; }
+  .h-beat { font-size: clamp(1.4rem, 5svh, 2rem); }
+}

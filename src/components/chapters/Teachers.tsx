@@ -45,7 +45,7 @@ export function Teachers({ c, media }: { c: T; media: MediaMap }) {
                   const key = `${t.group}-${t.name}`;
                   const photo = t.photo ? media[t.photo] : null;
                   return (
-                    <article key={key} data-reveal className="card flex h-full items-center gap-3 p-4 text-left md:flex-col md:items-start md:p-5">
+                    <article key={key} data-reveal className="card c-tight c-row flex h-full items-center gap-3 p-4 text-left md:flex-col md:items-start md:p-5">
                       <div className="grid h-[72px] w-[72px] shrink-0 place-items-center overflow-hidden rounded-full border-[3px] border-cocoa bg-sun-100">
                         {photo ? <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} className="h-full w-full object-cover" /> : <Icon name="users" size={34} />}
                       </div>

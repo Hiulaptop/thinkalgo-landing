@@ -10,11 +10,11 @@ const PER_PAGE = 4;
 
 function GroupCard({ c }: { c: P }) {
   return (
-    <div className="card flex w-full max-w-3xl flex-col items-center gap-3 bg-aqua p-4 text-center md:flex-row md:gap-4 md:p-5 md:text-left">
+    <div className="card c-tight flex w-full max-w-3xl flex-col items-center gap-3 bg-aqua p-4 text-center md:flex-row md:gap-4 md:p-5 md:text-left">
       <Icon name="users" size={44} />
       <div className="flex-1">
         <h3 className="text-xl font-extrabold md:text-2xl">{c.group.title}</h3>
-        <p className="text-base">{c.group.text}</p>
+        <p className="c-hide text-base">{c.group.text}</p>
       </div>
       <ZaloGroupButton label={c.group.button} className="!bg-cream" />
     </div>
@@ -39,7 +39,7 @@ export function Parents({ c }: { c: P }) {
             <li key={card.title} className="card flex flex-col items-center gap-1 p-3 text-center md:items-start md:p-4 md:text-left">
               <span className="grid h-11 w-11 place-items-center rounded-2xl border-[3px] border-cocoa bg-sun-500 md:h-12 md:w-12"><Icon name={card.icon} size={26} /></span>
               <h3 className="text-base font-extrabold md:text-lg">{card.title}</h3>
-              <p className="hidden text-base md:block">{card.text}</p>
+              <p className="c-hide hidden text-base md:block">{card.text}</p>
             </li>
           ))}
         </ul>

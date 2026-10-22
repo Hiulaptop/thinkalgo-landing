@@ -47,7 +47,7 @@ export function Enroll({ c }: { c: E }) {
   const stepsList = (
     <ol className="grid w-full max-w-5xl gap-3 md:gap-4">
       {c.steps.map((s, i) => (
-        <li key={s.title} data-reveal className="card relative flex items-center gap-3 p-3 text-left md:p-4">
+        <li key={s.title} data-reveal className="card c-tight relative flex items-center gap-3 p-3 text-left md:p-4">
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border-[3px] border-cocoa bg-aqua font-display text-lg font-extrabold">{i + 1}</span>
           <Icon name={s.icon} size={30} className="shrink-0" />
           <div className="min-w-0">
@@ -76,7 +76,7 @@ export function Enroll({ c }: { c: E }) {
             {stepsList}
           </div>
 
-          <div data-reveal className="card relative bg-cream p-4 text-left md:p-6">
+          <div data-reveal className="card c-tight relative bg-cream p-4 text-left md:p-6">
             <div data-confetti aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-visible" />
             <div className="mb-3 flex items-center justify-between gap-3">
               <h3 className="text-xl font-extrabold md:text-2xl">{f.title}</h3>
@@ -101,7 +101,7 @@ export function Enroll({ c }: { c: E }) {
                   <input
                     name="name" type="text" autoComplete="name" required maxLength={60} placeholder={f.namePlaceholder}
                     defaultValue={state.values?.name} aria-invalid={errors.name ? true : undefined} aria-describedby={errors.name ? "err-name" : undefined}
-                    className="min-h-12 rounded-2xl border-[3px] border-cocoa bg-white px-4 text-lg font-semibold placeholder:font-normal placeholder:opacity-60"
+                    className="c-field min-h-12 rounded-2xl border-[3px] border-cocoa bg-white px-4 text-lg font-semibold placeholder:font-normal placeholder:opacity-60"
                   />
                   {errors.name && <span id="err-name" role="alert" className="anim-shake text-sm font-bold text-pop-red">{f.errorName}</span>}
                 </label>
@@ -110,7 +110,7 @@ export function Enroll({ c }: { c: E }) {
                   <input
                     name="phone" type="tel" inputMode="numeric" autoComplete="tel" required placeholder={f.phonePlaceholder}
                     defaultValue={state.values?.phone} aria-invalid={errors.phone ? true : undefined} aria-describedby={errors.phone ? "err-phone" : undefined}
-                    className="min-h-12 rounded-2xl border-[3px] border-cocoa bg-white px-4 text-lg font-semibold placeholder:font-normal placeholder:opacity-60"
+                    className="c-field min-h-12 rounded-2xl border-[3px] border-cocoa bg-white px-4 text-lg font-semibold placeholder:font-normal placeholder:opacity-60"
                   />
                   {errors.phone && <span id="err-phone" role="alert" className="anim-shake text-sm font-bold text-pop-red">{f.errorPhone}</span>}
                 </label>

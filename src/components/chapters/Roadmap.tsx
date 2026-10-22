@@ -46,18 +46,18 @@ export function Roadmap({ c }: { c: R }) {
             <div role="tabpanel" id={`panel-${track.id}`} aria-labelledby={`tab-${track.id}`} className="grid w-full max-w-5xl gap-4 text-left md:grid-cols-[1fr_1fr] md:gap-6">
               <ol className={`${view === "path" ? "grid" : "hidden"} gap-2 md:grid md:gap-3`}>
                 {track.levels.map((l, i) => (
-                  <li key={l.name} className="card flex items-center gap-3 p-3 md:p-4">
+                  <li key={l.name} className="card c-tight flex items-center gap-3 p-3 md:p-4">
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border-[3px] border-cocoa bg-sun-500 font-display text-xl font-extrabold">{i + 1}</span>
                     <div className="min-w-0">
                       <h3 className="text-lg font-extrabold md:text-xl">{l.name}</h3>
                       <p className="text-sm md:text-base">{l.summary}</p>
                     </div>
-                    {i === 0 && <span className="anim-bob ml-auto hidden shrink-0 md:block"><Mascot mood="happy" size={44} /></span>}
+                    {i === 0 && <span className="anim-bob c-hide ml-auto hidden shrink-0 md:block"><Mascot mood="happy" size={44} /></span>}
                   </li>
                 ))}
               </ol>
 
-              <article className={`card flex-col gap-2 p-4 md:flex md:p-5 ${view === "sample" ? "flex" : "hidden"}`}>
+              <article className={`card c-tight flex-col gap-2 p-4 md:flex md:p-5 ${view === "sample" ? "flex" : "hidden"}`}>
                 <p className="font-display text-base font-bold">{c.sampleLabel}</p>
                 <h3 className="text-xl font-extrabold md:text-2xl">{track.sample.title}</h3>
                 <dl className="space-y-1">

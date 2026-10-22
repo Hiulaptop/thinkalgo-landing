@@ -48,7 +48,7 @@ export function Lesson({ c }: { c: L }) {
         <div className={`w-full max-w-5xl ${stack ? "stack-grid" : "flex flex-col gap-4 md:gap-5"}`}>
           <ol data-steps-wrap className={`${stack ? "stack-grid" : "carousel md:grid md:grid-cols-4 md:overflow-visible"}`} data-lenis-prevent-wheel>
             {c.steps.map((s, i) => (
-              <li key={s.title} data-lstep className="card flex flex-col justify-center bg-cream p-4 text-left md:p-5">
+              <li key={s.title} data-lstep className="card c-tight flex flex-col justify-center bg-cream p-4 text-left md:p-5">
                 <div className="flex items-center gap-3">
                   <span className="grid h-11 w-11 place-items-center rounded-2xl border-[3px] border-cocoa bg-sun-500"><Icon name={s.icon} size={26} /></span>
                   <span className="font-display text-base font-extrabold opacity-70">Bước {i + 1}</span>

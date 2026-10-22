@@ -55,7 +55,7 @@ export function Hook({ c }: { c: HookContent }) {
           </>
         }
       >
-        <p className="only-tall rounded-full border-[3px] border-cocoa bg-cream px-4 py-1 font-display text-lg font-bold">{c.eyebrow}</p>
+        <p className="only-tall c-hide rounded-full border-[3px] border-cocoa bg-cream px-4 py-1 font-display text-lg font-bold">{c.eyebrow}</p>
         <h1 id="hook-title" className="h-hero max-w-4xl">
           {words.map((w, i) => <span key={i} data-word className="mr-[0.25em] inline-block">{w}</span>)}
         </h1>
