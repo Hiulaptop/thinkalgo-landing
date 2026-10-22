@@ -4,10 +4,26 @@
   "title": "Dành cho phụ huynh",
   "intro": "Những điều phụ huynh thường muốn biết trước khi cho con học thử.",
   "cards": [
-    { "icon": "trophy", "title": "Con sẽ đạt được gì", "text": "Biết cách nghĩ, tự tin trước bài lạ và có nền tảng cho các kỳ thi tin học, toán." },
-    { "icon": "users", "title": "Học cùng người đã từng thi đấu", "text": "Giảng viên là cựu học sinh chuyên Tin, chuyên Toán với nhiều kinh nghiệm thi đấu." },
-    { "icon": "note", "title": "Nhận xét sau mỗi buổi", "text": "Phụ huynh nắm được con học gì, tiến bộ ở đâu." },
-    { "icon": "video", "title": "Video ghi hình mỗi buổi", "text": "Con và phụ huynh xem lại bất cứ lúc nào để theo dõi." }
+    {
+      "icon": "trophy",
+      "title": "Con sẽ đạt được gì",
+      "text": "Biết cách nghĩ, tự tin trước bài lạ và có nền tảng cho các kỳ thi tin học, toán."
+    },
+    {
+      "icon": "users",
+      "title": "Học cùng người đã từng thi đấu",
+      "text": "Giảng viên là cựu học sinh chuyên Tin, chuyên Toán với nhiều kinh nghiệm thi đấu."
+    },
+    {
+      "icon": "note",
+      "title": "Nhận xét sau mỗi buổi",
+      "text": "Phụ huynh nắm được con học gì, tiến bộ ở đâu."
+    },
+    {
+      "icon": "video",
+      "title": "Video ghi hình mỗi buổi",
+      "text": "Con và phụ huynh xem lại bất cứ lúc nào để theo dõi."
+    }
   ],
   "group": {
     "title": "Nhóm Zalo phụ huynh",
@@ -21,6 +37,5 @@
       "q": "Câu hỏi thường gặp sẽ được cập nhật?",
       "a": "Phần này do trung tâm soạn. Trong lúc chờ, phụ huynh có thể hỏi trực tiếp qua Zalo."
     }
-  ],
-  "zaloHint": "Chưa thấy câu trả lời? Hỏi Zalo"
+  ]
 }

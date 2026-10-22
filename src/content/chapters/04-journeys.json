@@ -9,7 +9,11 @@
       "title": "Lập trình thi đấu",
       "summary": "Biến ý tưởng thành chương trình chạy đúng, chạy nhanh.",
       "ages": "Dành cho học sinh 10–16 tuổi",
-      "learn": ["Cách nghĩ thuật toán", "Viết code để giải bài thi đấu", "Luyện đề cùng cựu học sinh chuyên Tin"],
+      "learn": [
+        "Cách nghĩ thuật toán",
+        "Viết code để giải bài thi đấu",
+        "Luyện đề cùng cựu học sinh chuyên Tin"
+      ],
       "goal": "Tự tin bước vào các kỳ thi tin học.",
       "roadmapTab": "code"
     },
@@ -19,12 +23,15 @@
       "title": "Toán tư duy",
       "summary": "Rèn cách suy luận để giải những bài toán lạ.",
       "ages": "Dành cho học sinh 10–16 tuổi",
-      "learn": ["Suy luận và tìm quy luật", "Bài toán đố, logic, tổ hợp", "Luyện đề cùng cựu học sinh chuyên Toán"],
+      "learn": [
+        "Suy luận và tìm quy luật",
+        "Bài toán đố, logic, tổ hợp",
+        "Luyện đề cùng cựu học sinh chuyên Toán"
+      ],
       "goal": "Tự tin trước mọi bài toán mới.",
       "roadmapTab": "math"
     }
   ],
   "openLabel": "Xem chi tiết",
-  "roadmapLabel": "Xem lộ trình",
-  "zaloHint": "Chưa biết chọn hành trình nào? Nhắn Zalo, tụi mình tư vấn"
+  "roadmapLabel": "Xem lộ trình"
 }

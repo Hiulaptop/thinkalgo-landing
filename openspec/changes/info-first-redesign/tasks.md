@@ -2,9 +2,9 @@
 
 ## 1. Nền, màu và khung
 
-- [ ] 1.1 Đổi nền `body` sang gradient kem → vàng nhạt, thêm component `Clouds` (CSS, 4–6 mây SVG trôi chậm, `prefers-reduced-motion` đứng yên); xác nhận bằng ảnh chụp và đo tương phản chữ ngoài khung
-- [ ] 1.2 Thay `Section`/`Beat` bằng `Beat` nền trong suốt + `Frame` (khung thông tin chính); bỏ biến thể màu nền theo chương; xác nhận không còn mảng nền lớn khác kem/vàng nhạt
-- [ ] 1.3 Làm dịu nút: hover nâng nhẹ, bỏ nghiêng và wiggle; xác nhận hover/focus/active trên desktop và cảm ứng
+- [x] 1.1 Đổi nền `body` sang gradient kem → vàng nhạt, thêm component `Clouds` (CSS, 4–6 mây SVG trôi chậm, `prefers-reduced-motion` đứng yên); xác nhận bằng ảnh chụp và đo tương phản chữ ngoài khung
+- [x] 1.2 Thay `Section`/`Beat` bằng `Beat` nền trong suốt + `Frame` (khung thông tin chính); bỏ biến thể màu nền theo chương; xác nhận không còn mảng nền lớn khác kem/vàng nhạt
+- [x] 1.3 Làm dịu nút: hover nâng nhẹ, bỏ nghiêng và wiggle; xác nhận hover/focus/active trên desktop và cảm ứng
 
 ## 2. Nội dung và gỡ chuyển động
 

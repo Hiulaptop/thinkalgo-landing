@@ -3,9 +3,8 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { ZaloBottomBar, ZaloFab } from "@/components/ui/Zalo";
-import { Hook } from "@/components/chapters/Hook";
-import { Problem } from "@/components/chapters/Problem";
-import { TurningPoint } from "@/components/chapters/TurningPoint";
+import { Hero } from "@/components/chapters/Hero";
+import { Clouds } from "@/components/Clouds";
 import { Journeys } from "@/components/chapters/Journeys";
 import { Lesson } from "@/components/chapters/Lesson";
 import { Roadmap } from "@/components/chapters/Roadmap";
@@ -23,17 +22,16 @@ export default function Home() {
   return (
     <>
       <SmoothScroll />
+      <Clouds />
       <Nav />
-      <main>
-        <Hook c={c.hook} />
-        <Problem c={c.problem} />
-        <TurningPoint c={c.turningPoint} />
+      <main className="relative z-10">
+        <Hero c={c.hero} />
         <Journeys c={c.journeys} />
         <Lesson c={c.lesson} />
         <Roadmap c={roadmap} />
         <Teachers c={teachers} media={c.media} />
-        <Parents c={parents} />
         <Enroll c={c.enroll} />
+        <Parents c={parents} />
       </main>
       <Footer />
       <ZaloBottomBar />

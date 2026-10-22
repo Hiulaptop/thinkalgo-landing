@@ -2,9 +2,7 @@ import site from "./site.json";
 import contact from "./contact.json";
 import nav from "./nav.json";
 import media from "./media.json";
-import hook from "./chapters/01-hook.json";
-import problem from "./chapters/02-problem.json";
-import turningPoint from "./chapters/03-turning-point.json";
+import hero from "./chapters/01-hero.json";
 import journeys from "./chapters/04-journeys.json";
 import lesson from "./chapters/05-lesson.json";
 import roadmap from "./chapters/06-roadmap.json";
@@ -12,7 +10,7 @@ import teachers from "./chapters/07-teachers.json";
 import parents from "./chapters/08-parents.json";
 import enroll from "./chapters/09-enroll.json";
 import type {
-  Contact, Enroll, Hook, Journeys, Lesson, MediaMap, Nav, Parents, Problem, Roadmap, Site, Teachers, TurningPoint,
+  Contact, Enroll, Hero, Journeys, Lesson, MediaMap, Nav, Parents, Roadmap, Site, Teachers,
 } from "./types";
 
 // Placeholder items are hidden in production unless SHOW_PLACEHOLDERS=1 (spec: landing-content).
@@ -26,9 +24,7 @@ export const content = {
   contact: contact as Contact,
   nav: nav as Nav,
   media: media as MediaMap,
-  hook: hook as Hook,
-  problem: problem as Problem,
-  turningPoint: turningPoint as TurningPoint,
+  hero: hero as Hero,
   journeys: journeys as Journeys,
   lesson: lesson as Lesson,
   roadmap: roadmap as Roadmap,

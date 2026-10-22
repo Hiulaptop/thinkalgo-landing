@@ -3,14 +3,35 @@
   "id": "lesson",
   "title": "Một buổi học trông như thế nào?",
   "steps": [
-    { "icon": "puzzle", "title": "Thử thách", "text": "Mở đầu bằng một bài toán thú vị." },
-    { "icon": "sparkle", "title": "Gợi mở", "text": "Thầy cô gợi ý đúng chỗ, không giải hộ." },
-    { "icon": "rocket", "title": "Tự giải", "text": "Bạn tự thử, tự sai, tự sửa." },
-    { "icon": "chat", "title": "Chữa bài", "text": "Cả lớp cùng xem cách làm hay nhất." }
+    {
+      "icon": "puzzle",
+      "title": "Thử thách",
+      "text": "Mở đầu bằng một bài toán thú vị."
+    },
+    {
+      "icon": "sparkle",
+      "title": "Gợi mở",
+      "text": "Thầy cô gợi ý đúng chỗ, không giải hộ."
+    },
+    {
+      "icon": "rocket",
+      "title": "Tự giải",
+      "text": "Bạn tự thử, tự sai, tự sửa."
+    },
+    {
+      "icon": "chat",
+      "title": "Chữa bài",
+      "text": "Cả lớp cùng xem cách làm hay nhất."
+    }
   ],
   "perks": [
-    { "icon": "note", "text": "Mỗi buổi đều có nhận xét riêng cho từng bạn" },
-    { "icon": "video", "text": "Mỗi buổi được ghi hình lại để xem lại bất cứ lúc nào" }
-  ],
-  "zaloHint": "Muốn xem một buổi học thật? Hỏi Zalo"
+    {
+      "icon": "note",
+      "text": "Mỗi buổi đều có nhận xét riêng cho từng bạn"
+    },
+    {
+      "icon": "video",
+      "text": "Mỗi buổi được ghi hình lại để xem lại bất cứ lúc nào"
+    }
+  ]
 }

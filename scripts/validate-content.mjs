@@ -63,11 +63,12 @@ for (const f of files) {
   const file = `chapters/${f}`;
   const c = load(file);
   checkStatus(file, "", c);
-  need(file, c, "", ["id", "title"]);
+  need(file, c, "", ["id", c.id === "hero" ? "headline" : "title"]);
   chapterIds.add(c.id);
   const steps = (arr, p) => (arr ?? []).forEach((s, i) => { need(file, s, `${p}[${i}].`, ["title", "text"]); checkIcon(file, `${p}[${i}].icon`, s.icon); });
   if (c.zaloHint !== undefined) need(file, c, "", ["zaloHint"]);
   if (c.steps) steps(c.steps, "steps");
+  if (c.highlights) steps(c.highlights, "highlights");
   if (c.cards) steps(c.cards, "cards");
   if (c.perks) c.perks.forEach((p, i) => { need(file, p, `perks[${i}].`, ["text"]); checkIcon(file, `perks[${i}].icon`, p.icon); });
   if (c.items && c.id === "journeys") c.items.forEach((it, i) => { need(file, it, `items[${i}].`, ["title", "summary", "goal"]); checkIcon(file, `items[${i}].icon`, it.icon); });

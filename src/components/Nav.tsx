@@ -24,7 +24,7 @@ export function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b-[3px] border-cocoa bg-cream" style={{ height: "var(--nav-h)" }}>
       <div className="container-x flex h-full items-center justify-between gap-4 px-4">
-        <a href="#hook" className="flex items-center gap-2 font-display text-2xl font-extrabold" aria-label={`${site.name} — về đầu trang`}>
+        <a href="#hero" className="flex items-center gap-2 font-display text-2xl font-extrabold" aria-label={`${site.name} — về đầu trang`}>
           <span className="grid h-10 w-10 place-items-center rounded-full border-[3px] border-cocoa bg-sun-500"><Icon name="bulb" size={22} /></span>
           {site.name}
         </a>

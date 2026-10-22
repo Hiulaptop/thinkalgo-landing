@@ -1,51 +1,46 @@
 "use client";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import type { Journeys as J } from "@/content/types";
-import { useReveal } from "@/lib/gsap";
-import { Beat, Chapter } from "../ui/Section";
+import { Beat, Chapter, Frame } from "../ui/Section";
 import { Icon } from "../ui/Icon";
-import { Button, LinkButton } from "../ui/Button";
-import { Carousel } from "../ui/Carousel";
-import { Dialog } from "../ui/Dialog";
-import { ZaloHint } from "../ui/Zalo";
+import { LinkButton } from "../ui/Button";
 
+/** Both programs side by side on desktop (main info visible at once); tabs on mobile. */
 export function Journeys({ c }: { c: J }) {
-  const root = useRef<HTMLElement | null>(null);
-  const [open, setOpen] = useState<string | null>(null);
-  useReveal(root);
-  const current = c.items.find((i) => i.id === open);
-
+  const [tab, setTab] = useState(c.items[0]?.id ?? "");
   return (
-    <Chapter id="journeys" sectionRef={root} labelledBy="journeys-title">
-      <Beat tone="cream">
-        <h2 id="journeys-title" data-reveal className="h-beat max-w-3xl">{c.title}</h2>
-        <div className="w-full max-w-4xl">
-          <Carousel label={c.title} perView={2}>
-            {c.items.map((it, i) => (
-              <article key={it.id} data-reveal className="card c-tight flex h-full flex-col items-start gap-2 p-4 text-left transition-transform duration-300 hover:-translate-y-1 md:gap-3 md:p-6">
-                <span className={`c-hide grid h-14 w-14 place-items-center rounded-2xl border-[3px] border-cocoa md:h-16 md:w-16 ${i % 2 ? "bg-aqua" : "bg-sun-500"}`}><Icon name={it.icon} size={32} /></span>
-                <h3 className="text-2xl font-extrabold md:text-3xl">{it.title}</h3>
-                <p className="t-lead">{it.summary}</p>
-                <p className="c-hide text-base opacity-80">{it.ages}</p>
-                <Button variant="ghost" icon="chevron" className="mt-1 !py-2" aria-haspopup="dialog" onClick={() => setOpen(it.id)}>{c.openLabel}</Button>
+    <Chapter id="journeys" labelledBy="journeys-title">
+      <Beat>
+        <Frame tag="Chương trình">
+          <h2 id="journeys-title" className="h-beat">{c.title}</h2>
+          <div role="tablist" aria-label="Chọn chương trình" className="flex gap-2 md:hidden">
+            {c.items.map((it) => (
+              <button key={it.id} role="tab" type="button" aria-selected={tab === it.id} onClick={() => setTab(it.id)} className={`btn !px-3 !py-2 text-base ${tab === it.id ? "" : "btn-ghost"}`}>
+                <Icon name={it.icon} size={20} />{it.title.split(" ")[0]}
+              </button>
+            ))}
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+            {c.items.map((it) => (
+              <article key={it.id} className={`tile flex-col gap-2 md:flex ${tab === it.id ? "flex" : "hidden"}`}>
+                <div className="flex items-center gap-3">
+                  <span className="c-hide grid h-12 w-12 shrink-0 place-items-center rounded-2xl border-[3px] border-cocoa bg-sun-500"><Icon name={it.icon} size={28} /></span>
+                  <div>
+                    <h3 className="text-xl font-extrabold md:text-2xl">{it.title}</h3>
+                    <p className="c-hide text-sm opacity-80">{it.ages}</p>
+                  </div>
+                </div>
+                <p className="c-hide font-bold">{it.summary}</p>
+                <ul className="space-y-1">
+                  {it.learn.map((l) => <li key={l} className="flex items-start gap-2"><Icon name="check" size={20} className="mt-0.5 text-aqua" />{l}</li>)}
+                </ul>
+                <p className="font-bold">🎯 {it.goal}</p>
               </article>
             ))}
-          </Carousel>
-        </div>
-        <ZaloHint text={c.zaloHint} />
+          </div>
+          <div><LinkButton href="#roadmap" icon="rocket">{c.roadmapLabel}</LinkButton></div>
+        </Frame>
       </Beat>
-
-      <Dialog open={!!current} onClose={() => setOpen(null)} title={current?.title ?? ""}>
-        {current && (
-          <>
-            <ul className="space-y-2">
-              {current.learn.map((l) => <li key={l} className="flex items-start gap-2"><Icon name="check" size={22} className="mt-1 text-aqua" />{l}</li>)}
-            </ul>
-            <p className="mt-3 font-bold">🎯 {current.goal}</p>
-            <LinkButton href="#roadmap" icon="rocket" className="mt-4" onClick={() => setOpen(null)}>{c.roadmapLabel}</LinkButton>
-          </>
-        )}
-      </Dialog>
     </Chapter>
   );
 }

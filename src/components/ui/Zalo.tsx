@@ -21,16 +21,6 @@ export function ZaloGroupButton({ label, className = "" }: { label: string; clas
   );
 }
 
-/** Context hint at the end of a chapter (tier 3). */
-export function ZaloHint({ text }: { text: string }) {
-  return (
-    <div className="zalo-hint hidden flex-wrap items-center justify-center gap-4 text-center md:flex">
-      <p className="font-bold">{text}</p>
-      <ZaloButton label="Hỏi Zalo" />
-    </div>
-  );
-}
-
 /** Mobile bottom bar (tier 1) */
 export function ZaloBottomBar() {
   return (
