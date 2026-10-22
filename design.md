@@ -170,6 +170,10 @@ safe-h = 100svh − chiều cao thanh điều hướng trên − chiều cao tha
 
 Một chương đạt khi vừa `safe-h` ở **cả 6 kích thước**. Mobile ngang không phải mục tiêu thiết kế nhưng trang không được vỡ.
 
+**Cửa sổ thấp (bắt buộc kiểm tra thêm).** Màn hình đầy đủ không phải là vùng nhìn thấy thật: thanh địa chỉ/tab của trình duyệt chiếm khoảng 100–120px, nên laptop 1366×768 chỉ còn ≈ 1366×650 và cửa sổ không phóng to có thể thấp hơn. Phải kiểm tra thêm: 1366×657, 1280×600, 1024×600, 1440×600, 869×532, 500×532 (và 768×1024, 600×800 để chắc không vỡ ở giữa).
+
+**Chế độ cửa sổ thấp (compact tier):** khi chiều cao viewport ≤ 700px (mọi chiều rộng), mức khoảng cách tối thiểu nhìn thấy là mức của mobile (16px) và được phép ẩn nội dung phụ (gợi ý Zalo cuối chương vì nút Zalo cố định vẫn còn, đoạn giới thiệu, icon trang trí, mô tả thứ cấp). **Không** được ẩn nội dung bắt buộc (câu hook, câu đố, lộ trình, form, dòng quyền riêng tư) và **không** được thu nhỏ chữ.
+
 ### 5.3b Điều hướng neo
 
 Lenis đã tự tính `scroll-margin-top` của CSS; **không thêm offset thứ hai** vào Lenis (từng gây cuộn hụt đúng bằng chiều cao nav). Đích của nút "Học thử" là beat chứa form (`#enroll-form`), không phải đầu chương.
