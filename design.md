@@ -1,4 +1,4 @@
-# design.md — Playful Friendly × Scroll-Storytelling
+# design.md — Info-first, Playful Friendly (cuộn để xem thông tin)
 
 **Đối tượng: học sinh 10–16 tuổi.** Phong cách **Playful Friendly**: dễ thương, ấm áp, vui nhộn, không trẻ con hoá và không "doanh nghiệp".
 
@@ -16,31 +16,30 @@ Landing page **kể một câu chuyện qua cuộn trang**: người dùng cuộ
 6. **Luôn có đường lui:** `prefers-reduced-motion` hiển thị nội dung tĩnh, đầy đủ ý nghĩa.
 7. **Một chương (một beat) = một màn hình, và chữ không bao giờ dính nhau.** Xem §5, đây là luật bắt buộc.
 
-## 2. Vai trò công nghệ
+## 2. Công nghệ đang dùng trên trang
 
 | Thư viện | Vai trò |
 | --- | --- |
-| Lenis | Smooth scroll, nguồn tiến độ cuộn duy nhất; đồng bộ với GSAP ticker |
-| GSAP + ScrollTrigger | Timeline, pin, scrub, chuyển cảnh giữa các chapter |
-| PixiJS | Cảnh 2D/WebGL tuỳ biến, sprite, shader gắn với tiến độ cuộn |
-| Vanta.js | Nền động (WebGL) cho chapter mở đầu/kết |
-| Matter.js | Vật lý 2D cho chapter tương tác (vật rơi, va chạm) |
-| tsParticles | Hạt nhẹ làm không khí/chuyển cảnh |
+| Lenis | Cuộn mượt và neo cuộn (không thêm offset, đã có `scroll-margin-top`) |
+| CSS thuần | Nền gradient và mây trôi (`Clouds`), hover nút |
 
-Quy tắc: một cảnh nặng (WebGL) hiển thị tại một thời điểm; khởi tạo lười khi gần viewport, huỷ khi rời xa.
+GSAP, PixiJS, Vanta.js (+ Three), Matter.js, tsParticles vẫn có trong `package.json` nhưng **không được import trên trang** (theo change `info-first-redesign`). Chỉ đưa lại khi người dùng yêu cầu rõ và qua OpenSpec.
 
-## 3. Chương (chapter) — khung mặc định
+## 3. Cấu trúc trang (thông tin quan trọng nhất trước)
 
-Chi tiết nội dung chốt qua OpenSpec change đầu tiên. Khung gợi ý:
+Mỗi màn là một **khung thông tin chính** (`Frame`): nhãn nhỏ, tiêu đề, tối đa 4 ý cốt lõi, tối đa 1 nút chính. Thứ tự:
 
-| # | Chapter | Beat | Gợi ý hiệu ứng |
-| --- | --- | --- | --- |
-| 1 | Hook | Câu mở, tạo tò mò | Vanta nền + chữ reveal |
-| 2 | Vấn đề | Nỗi đau của người dùng | Pin + chữ/hình thay đổi theo scrub |
-| 3 | Bước ngoặt | Khoảnh khắc "à ha" | Chuyển cảnh lớn (Pixi/GSAP) |
-| 4 | Giải pháp | Sản phẩm xuất hiện | Parallax, Matter.js tương tác |
-| 5 | Bằng chứng | Số liệu, phản hồi | Counter, tsParticles nhẹ |
-| 6 | CTA | Hành động | Cảnh tĩnh, một nút rõ ràng |
+| # | Chương | Thông tin chính |
+| --- | --- | --- |
+| 1 | Hero | Dạy gì cho ai; thi đầu vào, học thử 1 buổi miễn phí, nhận xét + ghi hình mỗi buổi; nút Zalo và Đăng ký học thử |
+| 2 | Chương trình | Lập trình thi đấu và Toán tư duy (học gì, độ tuổi, mục tiêu) |
+| 3 | Một buổi học | 4 bước, nhận xét, ghi hình |
+| 4 | Lộ trình & giáo án mẫu | Cấp độ và giáo án mẫu |
+| 5 | Giảng viên | Cựu học sinh chuyên Tin, chuyên Toán, kinh nghiệm thi đấu |
+| 6 | Vào lớp & đăng ký | Thi đầu vào → học thử miễn phí → học chính thức; form 2 trường; Zalo |
+| 7 | Phụ huynh | Lợi ích, nhóm Zalo phụ huynh, FAQ |
+
+Không có chương chỉ chứa cảm xúc. Không pin/scrub, không stepper, không hiệu ứng từng chữ, không cảnh WebGL/vật lý/hạt.
 
 ## 4. Ngôn ngữ thiết kế
 
@@ -72,7 +71,8 @@ Nguồn sự thật cho màu. Khi dùng trong code, khai báo thành CSS variabl
 
 **Quy tắc dùng màu**
 
-- Nền mặc định là `--cream`; chữ mặc định là `--cocoa-900`. (Thay cho hướng "nền tối" ở bản khởi tạo.)
+- Nền là **một gradient liên tục** kem `--cream` → vàng nhạt `--sun-100`, không đổi theo chương; chuyển động nền duy nhất là mây trôi chậm. Khung thông tin nền `#fff8e6`, viền `--cocoa-900`; chữ mặc định `--cocoa-900`.
+- Vàng đậm `--sun-500` chỉ cho nút chính; xanh ngọc `--aqua` chỉ cho nút Zalo và nhấn nhỏ; đỏ và cam chỉ cho chi tiết nhỏ (lỗi, huy hiệu). Không dùng mảng nền lớn đỏ/xanh/cam.
 - Tỉ lệ gợi ý: ~60% `--cream`/`--sun-100`, ~30% họ vàng–cam, ~10% `--aqua` + `--pop-red` làm điểm nhấn.
 - `--aqua` là màu bù với họ ấm: dùng cho khoảnh khắc "à ha" và các thành phần tương tác để người dùng nhận ra ngay chỗ bấm.
 - Mỗi chapter có một "màu chủ" (ví dụ Hook: `--sun-500`, Vấn đề: `--pop-red`, Bước ngoặt/Giải pháp: `--aqua`) để người đọc cảm nhận được nhịp câu chuyện qua màu.

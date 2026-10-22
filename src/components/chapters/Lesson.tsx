@@ -11,7 +11,7 @@ export function Lesson({ c }: { c: L }) {
           <ol className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-4">
             {c.steps.map((s, i) => (
               <li key={s.title} className="tile">
-                <div className="flex items-center gap-2">
+                <div className="c-hide flex items-center gap-2">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl border-[3px] border-cocoa bg-sun-500"><Icon name={s.icon} size={24} /></span>
                   <span className="font-display text-sm font-extrabold opacity-70">Bước {i + 1}</span>
                 </div>

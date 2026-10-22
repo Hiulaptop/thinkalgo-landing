@@ -6,37 +6,26 @@ Quy định cấu trúc 10 chương của landing page theo mạch Scroll-Storyt
 
 ## ADDED Requirements
 
-### Requirement: Mười chương theo thứ tự cố định
-Trang SHALL gồm các chương theo thứ tự: 0 Điều hướng, 1 Hook, 2 Vấn đề, 3 Bước ngoặt, 4 Hai hành trình, 5 Một buổi học, 6 Lộ trình và giáo án mẫu, 7 Giảng viên, 8 Phụ huynh, 9 Vào lớp và đăng ký.
+### Requirement: Bảy chương theo thứ tự thông tin
+Trang SHALL gồm các chương theo thứ tự: Hero, Chương trình, Một buổi học, Lộ trình và giáo án mẫu, Giảng viên, Vào lớp và đăng ký, Phụ huynh (xem capability `info-first-layout`).
 
 #### Scenario: Cuộn từ đầu đến cuối
 - **WHEN** người dùng cuộn từ đầu đến cuối trang
-- **THEN** các chương xuất hiện đúng thứ tự trên và mỗi chương có một thông điệp chính
-
-### Requirement: Hook trong ba giây đầu
-Chương 1 SHALL hiển thị câu đặt vấn đề cỡ lớn, có chuyển động ngay khi vào trang và một câu đố nhỏ tự chơi được, không popup và không form chặn nội dung.
-
-#### Scenario: Vào trang lần đầu
-- **WHEN** người dùng mở trang
-- **THEN** câu hook và chuyển động hiện ngay mà không có popup nào che nội dung
-
-#### Scenario: Chơi câu đố
-- **WHEN** người dùng chọn một đáp án
-- **THEN** nhân vật phản hồi (chúc mừng hoặc động viên) và trang gợi ý cuộn tiếp
+- **THEN** các chương xuất hiện đúng thứ tự trên và mỗi chương có một khung thông tin chính
 
 ### Requirement: Hai hành trình học
-Chương 4 SHALL giới thiệu hai hành trình, Lập trình thi đấu và Toán tư duy, mỗi hành trình nêu học gì, độ tuổi phù hợp và mục tiêu.
+Chương Chương trình SHALL giới thiệu hai hành trình, Lập trình thi đấu và Toán tư duy, mỗi hành trình nêu học gì, độ tuổi phù hợp và mục tiêu; trên desktop cả hai hiển thị cùng lúc, trên mobile chuyển bằng tab.
 
-#### Scenario: Chọn một hành trình
-- **WHEN** người dùng chọn một thẻ hành trình
-- **THEN** chi tiết của hành trình đó mở ra và có lối tới lộ trình tương ứng ở chương 6
+#### Scenario: Xem chương Chương trình
+- **WHEN** người dùng xem chương Chương trình trên desktop
+- **THEN** cả hai hành trình hiển thị cạnh nhau cùng nội dung chi tiết
 
 ### Requirement: Chương Một buổi học
 Chương 5 SHALL trình bày một buổi học qua các bước Thử thách, Gợi mở, Tự giải, Chữa bài, và nêu rằng mỗi buổi có nhận xét và video ghi hình.
 
 #### Scenario: Cuộn qua các bước
 - **WHEN** người dùng cuộn trong chương 5
-- **THEN** các bước lần lượt được làm nổi bật theo tiến độ cuộn
+- **THEN** thấy đủ bốn bước và hai lợi ích (nhận xét, ghi hình) mà không có hiệu ứng gắn với cuộn
 
 ### Requirement: Lộ trình và giáo án mẫu xem trước
 Chương 6 SHALL hiển thị lộ trình học theo cấp độ và cho phép xem trước giáo án mẫu của từng môn mà không cần đăng ký.

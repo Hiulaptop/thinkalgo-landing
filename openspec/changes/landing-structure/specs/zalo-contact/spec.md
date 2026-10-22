@@ -20,12 +20,12 @@ Mọi nút Zalo SHALL có vùng bấm tối thiểu 48×48 px và có độ tư�
 - **WHEN** người dùng bấm nút Zalo trên màn hình nhỏ
 - **THEN** nút nhận thao tác và không che nội dung chính hoặc form đang nhập
 
-### Requirement: Điểm chạm Zalo theo ngữ cảnh
-Thanh điều hướng, cuối mỗi chương, chương FAQ, chương đăng ký và chân trang SHALL đều có lối tới Zalo, với lời nhắn gợi ý phù hợp nội dung chương.
+### Requirement: Điểm chạm Zalo
+Hero, thanh điều hướng, chương Vào lớp và đăng ký, và chân trang SHALL đều có lối tới Zalo; nút Zalo cố định luôn thay thế các gợi ý riêng cuối chương.
 
-#### Scenario: Cuối chương giáo án
-- **WHEN** người dùng xem hết chương 6
-- **THEN** hiện lối tới Zalo kèm lời gợi ý liên quan đến giáo án
+#### Scenario: Xem Hero
+- **WHEN** người dùng xem Hero trên desktop
+- **THEN** thấy nút Chat Zalo cạnh nút Đăng ký học thử
 
 ### Requirement: Mở đúng cuộc trò chuyện Zalo
 Nút Zalo SHALL mở cuộc trò chuyện với tài khoản Zalo của trung tâm bằng liên kết lấy từ JSON; trên máy tính SHALL có thêm mã QR.

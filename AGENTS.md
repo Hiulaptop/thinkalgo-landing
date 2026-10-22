@@ -10,7 +10,7 @@
 | Repo | `hiulaptop/thinkalgo-landing` |
 | Framework | Next.js `15.5.28` (App Router, Turbopack dev), React `19`, TypeScript `6` |
 | Styling | Tailwind CSS `4` (`@tailwindcss/postcss`) |
-| Animation / scroll | GSAP `3.15`, Lenis `1.3` |
+| Animation / scroll | Lenis `1.3` (đang dùng); GSAP `3.15` (cài sẵn, chưa dùng) |
 | Đồ hoạ / hiệu ứng | PixiJS `8.22`, Vanta.js `0.5.24` (+ Three.js `0.186`), Matter.js `0.20`, tsParticles `4.4` (`@tsparticles/react`, `@tsparticles/slim`, `@tsparticles/engine`) |
 | Spec-driven | OpenSpec (`@fission-ai/openspec` 1.14, schema `spec-driven`) |
 | Node / npm | Node 22, npm 10 |
@@ -33,7 +33,8 @@ Lệnh: `npm run dev` · `npm run build` (tự chạy `validate:content` trướ
 - PixiJS 8: `new Application()` rồi `await app.init(...)`.
 - tsParticles 4.4: `ParticlesProvider` yêu cầu `init` là **tham chiếu ổn định** (hàm cấp module), nếu không sẽ throw lúc chạy.
 - Vanta 0.5.24 không có typings; truyền `THREE` từ npm vào option (`three` 0.186 chạy được với effect `CLOUDS`, đã kiểm tra render trong Chromium).
-- Bố cục: mỗi `Beat` cao `var(--safe-h)`; nội dung dày chia bằng `Carousel`/tab/`Dialog`/stepper mobile; gợi ý Zalo cuối chương chỉ hiện trên desktop (mobile dùng thanh Zalo dưới). Chương pin bắt đầu ngay dưới nav (`navHeight()`).
+- Bố cục: mỗi `Beat` cao `var(--safe-h)` và chứa một `Frame` (khung thông tin chính); nội dung dày chia bằng tab/`Carousel`/`Dialog`; không có gợi ý Zalo cuối chương (dùng thanh Zalo dưới và nút nổi). Cửa sổ thấp (≤ 700px) dùng quy tắc `.c-hide`/`.c-tight` trong `globals.css`.
+- Chuyển động: chỉ `Clouds` (CSS) và hover nút; GSAP/PixiJS/Vanta/Three/Matter.js/tsParticles còn trong `package.json` nhưng không được import (change `info-first-redesign`).
 - CSS tuỳ chỉnh (`.btn`, `.card`, ...) phải nằm trong `@layer components`, nếu không sẽ đè utility của Tailwind v4.
 
 > Version ở trên là version đã cài tại thời điểm khởi tạo. Nguồn thật là `package.json` / `package-lock.json`. Nếu lệch, cập nhật bảng này trong cùng commit.
@@ -103,6 +104,6 @@ Dùng [Conventional Commits](https://www.conventionalcommits.org/):
 
 ## 6. Phong cách & phạm vi
 
-- Landing page theo `design.md` (Playful Friendly × Scroll-Storytelling, gồm luật bố cục một màn hình §5). Mọi section phải phục vụ mạch kể chuyện.
+- Landing page theo `design.md` (Info-first, Playful Friendly, gồm luật bố cục một màn hình §5): thông tin quan trọng nhất trước, mỗi màn một khung thông tin chính, nền gradient + mây trôi, chuyển động tối giản. Không thêm hiệu ứng nặng (pin/scrub, WebGL, vật lý, hạt) nếu người dùng không yêu cầu.
 - Làm đúng yêu cầu, không mở rộng phạm vi. Tôn trọng `prefers-reduced-motion`, hiệu năng (tránh layout thrash, dọn ticker/WebGL/canvas) và accessibility.
 - Báo cáo trung thực: việc nào chưa làm/chưa xác nhận thì nói rõ.

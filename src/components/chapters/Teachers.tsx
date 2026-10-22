@@ -45,7 +45,7 @@ export function Teachers({ c, media }: { c: T; media: MediaMap }) {
                         <h3 className="text-lg font-extrabold leading-tight">{t.name}</h3>
                         <p className="font-bold">{t.role}</p>
                         <p className="line-clamp-2 text-base">{t.achievements.slice(0, 2).join(" · ")}</p>
-                        <Button variant="ghost" icon="star" className="mt-2 !min-h-11 !py-1 text-base" aria-haspopup="dialog" onClick={() => setOpen(key)}>{c.flipLabel}</Button>
+                        <Button variant="ghost" icon="star" className="mt-2 !min-h-11 !gap-1 !px-3 !py-1 text-sm" aria-haspopup="dialog" onClick={() => setOpen(key)}>{c.flipLabel}</Button>
                       </div>
                     </article>
                   );
