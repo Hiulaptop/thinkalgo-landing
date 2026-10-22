@@ -170,6 +170,10 @@ safe-h = 100svh − chiều cao thanh điều hướng trên − chiều cao tha
 
 Một chương đạt khi vừa `safe-h` ở **cả 6 kích thước**. Mobile ngang không phải mục tiêu thiết kế nhưng trang không được vỡ.
 
+### 5.3b Điều hướng neo
+
+Lenis đã tự tính `scroll-margin-top` của CSS; **không thêm offset thứ hai** vào Lenis (từng gây cuộn hụt đúng bằng chiều cao nav). Đích của nút "Học thử" là beat chứa form (`#enroll-form`), không phải đầu chương.
+
 ### 5.4 Chương pin
 
 - Beat cuối của chương pin phải đọc được đầy đủ trong `safe-h` **trước khi** chương nhả pin; chiều dài pin đủ để đọc (không cắt ngang một beat).
@@ -177,7 +181,7 @@ Một chương đạt khi vừa `safe-h` ở **cả 6 kích thước**. Mobile n
 
 ### 5.5 Khoảng cách (spacing): chữ không dính vào thành phần khác
 
-Dùng thang 4/8 px (4, 8, 12, 16, 24, 32, 48, 64). Tối thiểu:
+Dùng thang 4/8 px (4, 8, 12, 16, 24, 32, 48, 64). **Khoảng cách là khoảng cách nhìn thấy bằng mắt: tính từ mép ngoài của bóng đổ, viền và vòng focus**, không phải từ khung phần tử. Thẻ và nút có bóng đổ cứng 5–6px (9px khi hover), nên khoảng cách giữa các khối trong layout phải cộng thêm phần bóng đổ (ví dụ gap 24px chỉ còn ≈ 18px nhìn thấy). Tối thiểu (nhìn thấy):
 
 | Quan hệ | Mobile | Desktop |
 | --- | --- | --- |
@@ -194,6 +198,8 @@ Quy tắc:
 - **Cấm** chữ chạm hoặc chồng lên thẻ, nút, icon, mascot, nút nổi Zalo, thanh cố định. Các bounding box của chữ và của thành phần khác không được giao nhau.
 - Nền động và trang trí (bóng Matter.js, nét nguệch ngoạc, hạt, mascot) chỉ nằm **vùng không có chữ**, hoặc nằm **dưới** chữ và không làm chữ mất độ tương phản (§4.2). Nếu cần đặt chữ trên nền rối, chữ phải nằm trên pill/thẻ có nền đặc.
 - **Cấm** margin âm để chồng chữ. Chồng mép giữa hai chương (bo góc) chỉ là đệm nền: `padding-top` của chương dưới ≥ độ chồng + 24px.
+- Mọi `.beat-inner` dùng một gap chung `clamp(24px, 4.5svh, 36px)` (đã trừ bóng đổ vẫn ≥ 16px mobile / ≥ 24px desktop); không tự chỉnh gap riêng từng chương trừ khi đo lại.
+- Chữ cách mép trái/phải màn hình tối thiểu 16px (mobile) / 24px (desktop), cách mép dưới của vùng an toàn tối thiểu 16px, cách thanh điều hướng trên tối thiểu 12px.
 - Khoảng cách giữa các khối trong cùng một màn phải đều theo thang trên, không "chừa tuỳ hứng". Khi màn thấp, co khoảng cách theo `clamp()` nhưng không xuống dưới mức tối thiểu của mobile.
 - Nút nổi Zalo (desktop) cách nội dung/nút bấm khác tối thiểu 24px; nội dung tương tác không đặt ở góc phải dưới.
 
@@ -206,7 +212,8 @@ Mọi wireframe trong OpenSpec change phải **vẽ khung `safe-h`** và cho th�
 Với từng chương × 6 kích thước ở §5.3:
 1. Chụp ảnh màn hình đầu chương và từng beat; xem bằng mắt.
 2. Đo: chiều cao nội dung ≤ `safe-h` (không có `scrollHeight` > khung); không phần tử chữ nào nằm sau thanh cố định.
-3. Đo: không có hai bounding box chữ/thành phần giao nhau ngoài ý đồ (trừ nền trang trí cho phép ở §5.5).
+3. Đo: không có hai bounding box chữ/thành phần giao nhau ngoài ý đồ (trừ nền trang trí cho phép ở §5.5); khoảng cách nhìn thấy (đã trừ bóng đổ) giữa các khối liền kề ≥ mức tối thiểu §5.5; chữ cách mép màn hình, mép dưới và thanh nav đúng mức tối thiểu.
+3b. Kiểm tra bằng thao tác thật: bấm các nút/liên kết neo ("Cuộn để biết thêm", mục trên thanh điều hướng, "Học thử") và xác nhận đầu beat đích nằm đúng sát dưới thanh điều hướng, không còn thấy phần của beat trước.
 4. Dòng "Cuộn để biết thêm" và gợi ý Zalo cuối chương nhìn thấy đầy đủ.
 5. Báo cáo số đo và ảnh cho người dùng; chương nào không đạt thì nói rõ, không báo "xong".
 

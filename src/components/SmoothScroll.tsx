@@ -12,9 +12,9 @@ export function SmoothScroll() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
 
-    // anchors land just below the sticky nav (offset is negative = element sits lower), matches --nav-h
-    const navH = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
-    const lenis = new Lenis({ anchors: { offset: -navH } });
+    // Lenis already honours CSS scroll-margin-top (section[id] uses --nav-h), so no extra offset here:
+    // adding one double-counted the nav and left the previous beat showing (measured: 64px short).
+    const lenis = new Lenis({ anchors: true });
     const onTick = (time: number) => lenis.raf(time * 1000);
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(onTick);

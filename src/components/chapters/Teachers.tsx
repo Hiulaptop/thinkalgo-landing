@@ -25,7 +25,7 @@ export function Teachers({ c, media }: { c: T; media: MediaMap }) {
       <Beat tone="cream">
         <div className="max-w-3xl">
           <h2 id="teachers-title" data-reveal className="h-beat">{c.title}</h2>
-          <p data-reveal className="t-lead mt-1 hidden md:block">{c.intro}</p>
+          <p data-reveal className="t-lead only-tall mt-1">{c.intro}</p>
         </div>
 
         {c.items.length === 0 ? (

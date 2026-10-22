@@ -19,12 +19,12 @@ export function Chapter({ id, labelledBy, sectionRef, children }: {
 }
 
 /** One screen: height = --safe-h (design.md §5). Decorative layers sit behind `.beat-inner`. */
-export function Beat({ tone, children, className = "", scenes, beatRef }: {
-  tone: Tone; children: React.ReactNode; className?: string; scenes?: React.ReactNode; beatRef?: React.Ref<HTMLDivElement>;
+export function Beat({ tone, children, className = "", scenes, beatRef, id }: {
+  id?: string; tone: Tone; children: React.ReactNode; className?: string; scenes?: React.ReactNode; beatRef?: React.Ref<HTMLDivElement>;
 }) {
   const t = tones[tone];
   return (
-    <div ref={beatRef} className={`beat ${t.bg} ${t.text} ${className}`}>
+    <div id={id} ref={beatRef} className={`beat ${t.bg} ${t.text} ${className}`}>
       <Blobs tone={t.blob} />
       {scenes}
       <div className="beat-inner">{children}</div>

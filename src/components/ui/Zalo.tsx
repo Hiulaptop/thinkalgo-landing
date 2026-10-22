@@ -36,7 +36,7 @@ export function ZaloBottomBar() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 flex items-center gap-3 border-t-[3px] border-cocoa bg-cream px-3 md:hidden" style={{ height: "var(--bar-h)", paddingBottom: "env(safe-area-inset-bottom, 0px)" }}>
       <LinkButton variant="zalo" icon="chat" href={contact.zaloChatUrl} className="flex-1 !min-h-12 !py-2" {...ext}>{contact.chatLabel}</LinkButton>
-      <LinkButton href="#enroll" className="flex-1 !min-h-12 !py-2">{contact.trialLabel}</LinkButton>
+      <LinkButton href="#enroll-form" className="flex-1 !min-h-12 !py-2">{contact.trialLabel}</LinkButton>
     </div>
   );
 }

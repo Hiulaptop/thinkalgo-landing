@@ -56,14 +56,13 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; letter-spacing:
 /* One beat = one safe viewport. Content must fit; the audit in design.md §5.7 verifies it. */
 .beat {
   position: relative; display: flex; flex-direction: column; justify-content: center;
-  height: var(--safe-h); padding: var(--space-4) var(--space-4) var(--space-5); overflow: hidden;
+  height: var(--safe-h); padding: var(--space-4) 20px var(--space-5); overflow: hidden; scroll-margin-top: var(--nav-h);
 }
 @media (min-width: 768px) { .beat { padding: var(--space-5) 96px var(--space-6); } } /* 96px side lanes keep the floating Zalo button and decor clear of text */
 .beat::before { /* rounded top edge as pure decoration (no negative margins) */
   content: ""; position: absolute; inset-inline: 0; top: 0; height: 28px; border-radius: 28px 28px 0 0; background: rgb(0 0 0 / .06); pointer-events: none;
 }
-.beat-inner { position: relative; z-index: 10; width: 100%; max-width: 72rem; margin-inline: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4); text-align: center; flex-shrink: 0; }
-@media (min-width: 768px) { .beat-inner { gap: var(--space-5); } }
+.beat-inner { position: relative; z-index: 10; width: 100%; max-width: 72rem; margin-inline: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(24px, 4.5svh, 36px); text-align: center; flex-shrink: 0; } /* visual gap = this minus ~6px card/button shadow (design.md §5.5) */
 .h-beat { font-size: clamp(1.5rem, 3.4svh + 1.2vw, 3.4rem); font-weight: 800; }
 .h-hero { font-size: clamp(1.7rem, 4.2svh + 1.2vw, 4rem); font-weight: 800; }
 .only-tall { display: none; }

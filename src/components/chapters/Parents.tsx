@@ -32,7 +32,7 @@ export function Parents({ c }: { c: P }) {
       <Beat tone="cream">
         <div className="max-w-3xl">
           <h2 id="parents-title" className="h-beat">{c.title}</h2>
-          <p className="t-lead mt-1 hidden md:block">{c.intro}</p>
+          <p className="t-lead only-tall mt-1">{c.intro}</p>
         </div>
         <ul className="grid w-full max-w-5xl grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
           {c.cards.map((card) => (

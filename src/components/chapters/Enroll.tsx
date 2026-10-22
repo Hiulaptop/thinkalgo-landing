@@ -69,7 +69,7 @@ export function Enroll({ c }: { c: E }) {
         {stepsList}
       </Beat>
 
-      <Beat tone="brand" scenes={mode !== "none" ? <ParticlesScene id="enroll-sparkles" count={mode === "full" ? 20 : 8} /> : null}>
+      <Beat id="enroll-form" tone="brand" scenes={mode !== "none" ? <ParticlesScene id="enroll-sparkles" count={mode === "full" ? 20 : 8} /> : null}>
         <div className="grid w-full max-w-5xl items-center gap-4 md:grid-cols-2 md:gap-8">
           <div className="hidden flex-col items-center gap-4 md:flex">
             <p className="h-beat" aria-hidden="true">{c.title}</p>

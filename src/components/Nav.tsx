@@ -39,7 +39,7 @@ export function Nav() {
             </a>
           ))}
           <ZaloButton className="ml-2 !py-2" />
-          <LinkButton href="#enroll" className="!py-2">{contact.trialLabel}</LinkButton>
+          <LinkButton href="#enroll-form" className="!py-2">{contact.trialLabel}</LinkButton>
         </nav>
 
         <button
