@@ -80,7 +80,7 @@ export function Enroll({ c }: { c: E }) {
             <div data-confetti aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-visible" />
             <div className="mb-3 flex items-center justify-between gap-3">
               <h3 className="text-xl font-extrabold md:text-2xl">{f.title}</h3>
-              <Mascot mood={state.status === "success" ? "cheer" : "happy"} size={56} className="shrink-0" />
+              <Mascot mood={state.status === "success" ? "cheer" : "happy"} size={56} className="c-hide shrink-0" />
             </div>
 
             {state.status === "success" ? (
@@ -94,7 +94,7 @@ export function Enroll({ c }: { c: E }) {
                   setClientErrors(v.errors);
                   if (!v.ok) e.preventDefault();
                 }}
-                className="grid gap-3"
+                className="c-gap grid gap-3"
               >
                 <label className="grid gap-1 font-bold">
                   {f.nameLabel}
@@ -128,7 +128,7 @@ export function Enroll({ c }: { c: E }) {
               </form>
             )}
 
-            <div className="mt-3 flex items-center justify-center gap-4 border-t-[3px] border-dashed border-cocoa/40 pt-3">
+            <div className="mt-2 flex items-center justify-center gap-4 border-t-[3px] border-dashed border-cocoa/40 pt-2 md:mt-3 md:pt-3">
               <ZaloButton label={c.zaloHint} className="!py-2" />
               {qr && (
                 // eslint-disable-next-line @next/next/no-img-element

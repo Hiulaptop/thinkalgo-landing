@@ -47,10 +47,10 @@ export function Roadmap({ c }: { c: R }) {
               <ol className={`${view === "path" ? "grid" : "hidden"} gap-2 md:grid md:gap-3`}>
                 {track.levels.map((l, i) => (
                   <li key={l.name} className="card c-tight flex items-center gap-3 p-3 md:p-4">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border-[3px] border-cocoa bg-sun-500 font-display text-xl font-extrabold">{i + 1}</span>
+                    <span className="c-sm grid h-11 w-11 shrink-0 place-items-center rounded-full border-[3px] border-cocoa bg-sun-500 font-display text-xl font-extrabold">{i + 1}</span>
                     <div className="min-w-0">
                       <h3 className="text-lg font-extrabold md:text-xl">{l.name}</h3>
-                      <p className="text-sm md:text-base">{l.summary}</p>
+                      <p className="c-hide text-sm md:text-base">{l.summary}</p>
                     </div>
                     {i === 0 && <span className="anim-bob c-hide ml-auto hidden shrink-0 md:block"><Mascot mood="happy" size={44} /></span>}
                   </li>
@@ -62,8 +62,8 @@ export function Roadmap({ c }: { c: R }) {
                 <h3 className="text-xl font-extrabold md:text-2xl">{track.sample.title}</h3>
                 <dl className="space-y-1">
                   <div><dt className="font-extrabold">🎯 Mục tiêu</dt><dd className="line-clamp-2">{track.sample.goal}</dd></div>
-                  <div><dt className="font-extrabold">📚 Nội dung</dt><dd className="line-clamp-2">{track.sample.content}</dd></div>
-                  <div><dt className="font-extrabold">✏️ Bài tập</dt><dd className="line-clamp-2">{track.sample.exercise}</dd></div>
+                  <div className="c-hide"><dt className="font-extrabold">📚 Nội dung</dt><dd className="line-clamp-2">{track.sample.content}</dd></div>
+                  <div className="c-hide"><dt className="font-extrabold">✏️ Bài tập</dt><dd className="line-clamp-2">{track.sample.exercise}</dd></div>
                 </dl>
                 <Button variant="ghost" icon="book" className="mt-1 self-start !py-2" aria-haspopup="dialog" onClick={() => setFull(true)}>Xem đầy đủ</Button>
               </article>

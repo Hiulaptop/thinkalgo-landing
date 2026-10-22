@@ -47,7 +47,7 @@ export function TurningPoint({ c }: { c: TP }) {
         <ol className={`w-full max-w-4xl ${stack ? "stack-grid" : "carousel md:grid md:grid-cols-3 md:overflow-visible"}`} data-lenis-prevent-wheel>
           {c.steps.map((s, i) => (
             <li key={s.title} data-step className="card relative flex flex-col justify-center p-4 text-left md:p-5">
-              <span className="absolute -top-3 -left-2 grid h-9 w-9 place-items-center rounded-full border-[3px] border-cocoa bg-sun-500 font-display text-lg font-extrabold">{i + 1}</span>
+              <span className="absolute -top-3 -left-1 grid h-9 w-9 place-items-center rounded-full border-[3px] border-cocoa bg-sun-500 font-display text-lg font-extrabold">{i + 1}</span>
               <Icon name={s.icon} size={30} className="mb-1" />
               <h3 className="text-xl font-extrabold md:text-2xl">{s.title}</h3>
               <p className="text-base">{s.text}</p>
