@@ -3,65 +3,78 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import type { MediaMap, Teachers as T } from "@/content/types";
 import { useReveal } from "@/lib/gsap";
-import { Section } from "../ui/Section";
+import { Beat, Chapter } from "../ui/Section";
 import { Icon } from "../ui/Icon";
 import { Button } from "../ui/Button";
+import { Carousel } from "../ui/Carousel";
+import { Dialog } from "../ui/Dialog";
 import { ZaloHint } from "../ui/Zalo";
 
 export function Teachers({ c, media }: { c: T; media: MediaMap }) {
   const root = useRef<HTMLElement | null>(null);
-  const [flipped, setFlipped] = useState<string | null>(null);
+  const groups = c.groups.filter((g) => c.items.some((t) => t.group === g.id));
+  const [group, setGroup] = useState(groups[0]?.id ?? "");
+  const [open, setOpen] = useState<string | null>(null);
   useReveal(root);
 
+  const items = c.items.filter((t) => t.group === group);
+  const current = c.items.find((t) => `${t.group}-${t.name}` === open);
+
   return (
-    <Section id="teachers" tone="cream" sectionRef={root} labelledBy="teachers-title" className="section-pad">
-      <div className="container-x relative z-10 text-center">
-        <h2 id="teachers-title" data-reveal className="mx-auto max-w-3xl text-[clamp(2rem,5vw,3.5rem)] font-extrabold">{c.title}</h2>
-        <p data-reveal className="mx-auto mt-3 mb-10 max-w-2xl text-xl font-semibold">{c.intro}</p>
+    <Chapter id="teachers" sectionRef={root} labelledBy="teachers-title">
+      <Beat tone="cream">
+        <div className="max-w-3xl">
+          <h2 id="teachers-title" data-reveal className="h-beat">{c.title}</h2>
+          <p data-reveal className="t-lead mt-1 hidden md:block">{c.intro}</p>
+        </div>
 
         {c.items.length === 0 ? (
-          <p data-reveal className="card mx-auto max-w-2xl p-6 text-lg font-semibold">{c.emptyNote}</p>
+          <p data-reveal className="card max-w-2xl p-5 text-lg font-semibold">{c.emptyNote}</p>
         ) : (
-          <div className="grid gap-8">
-            {c.groups.map((g) => {
-              const items = c.items.filter((t) => t.group === g.id);
-              if (items.length === 0) return null;
-              return (
-                <div key={g.id}>
-                  <h3 data-reveal className="mb-4 inline-flex items-center gap-2 rounded-full border-[3px] border-cocoa bg-sun-500 px-5 py-2 text-2xl font-extrabold">
-                    <Icon name={g.icon} size={26} />{g.label}
-                  </h3>
-                  <ul className="flex snap-x gap-5 overflow-x-auto px-1 pb-4 md:flex-wrap md:justify-center md:overflow-visible">
-                    {items.map((t) => {
-                      const key = `${g.id}-${t.name}`;
-                      const photo = t.photo ? media[t.photo] : null;
-                      const open = flipped === key;
-                      return (
-                        <li key={key} data-reveal className="card min-w-[17rem] max-w-xs flex-1 snap-center p-5 text-left transition-transform hover:-rotate-1 hover:-translate-y-1">
-                          <div className="mb-3 grid h-28 w-28 place-items-center overflow-hidden rounded-full border-[3px] border-cocoa bg-sun-100">
-                            {photo ? <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} className="h-full w-full object-cover" /> : <Icon name="users" size={44} />}
-                          </div>
-                          <h4 className="text-2xl font-extrabold">{t.name}</h4>
-                          <p className="font-bold">{t.role}</p>
-                          {open && (
-                            <ul id={`ach-${key}`} className="mt-3 space-y-1">
-                              {t.achievements.map((a) => <li key={a} className="flex items-start gap-2"><Icon name="trophy" size={20} className="mt-1" />{a}</li>)}
-                            </ul>
-                          )}
-                          <Button variant="ghost" icon="star" className="mt-4 !py-2" aria-expanded={open} aria-controls={`ach-${key}`} onClick={() => setFlipped(open ? null : key)}>
-                            {c.flipLabel}
-                          </Button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
+          <>
+            <div role="tablist" aria-label="Chọn nhóm giảng viên" className="flex justify-center gap-2 md:gap-3">
+              {groups.map((g) => (
+                <button key={g.id} role="tab" type="button" aria-selected={group === g.id} onClick={() => setGroup(g.id)} className={`btn !px-3 !py-2 text-base ${group === g.id ? "" : "btn-ghost"}`}>
+                  <Icon name={g.icon} size={20} />{g.label}
+                </button>
+              ))}
+            </div>
+            <div className="w-full max-w-5xl">
+              <Carousel key={group} label="Giảng viên" perView={3}>
+                {items.map((t) => {
+                  const key = `${t.group}-${t.name}`;
+                  const photo = t.photo ? media[t.photo] : null;
+                  return (
+                    <article key={key} data-reveal className="card flex h-full items-center gap-3 p-4 text-left md:flex-col md:items-start md:p-5">
+                      <div className="grid h-[72px] w-[72px] shrink-0 place-items-center overflow-hidden rounded-full border-[3px] border-cocoa bg-sun-100">
+                        {photo ? <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} className="h-full w-full object-cover" /> : <Icon name="users" size={34} />}
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="text-xl font-extrabold">{t.name}</h3>
+                        <p className="font-bold">{t.role}</p>
+                        <p className="line-clamp-2 text-base">{t.achievements.slice(0, 2).join(" · ")}</p>
+                        <Button variant="ghost" icon="star" className="mt-2 !min-h-11 !py-1 text-base" aria-haspopup="dialog" onClick={() => setOpen(key)}>{c.flipLabel}</Button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </Carousel>
+            </div>
+          </>
         )}
         <ZaloHint text={c.zaloHint} />
-      </div>
-    </Section>
+      </Beat>
+
+      <Dialog open={!!current} onClose={() => setOpen(null)} title={current?.name ?? ""}>
+        {current && (
+          <>
+            <p className="mb-2 font-bold">{current.role}</p>
+            <ul className="space-y-2">
+              {current.achievements.map((a) => <li key={a} className="flex items-start gap-2"><Icon name="trophy" size={20} className="mt-1" />{a}</li>)}
+            </ul>
+          </>
+        )}
+      </Dialog>
+    </Chapter>
   );
 }

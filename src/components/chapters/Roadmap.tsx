@@ -1,83 +1,84 @@
 "use client";
 import { useRef, useState } from "react";
 import type { Roadmap as R } from "@/content/types";
-import { gsap, useChapterAnimation, useReveal } from "@/lib/gsap";
-import { Section } from "../ui/Section";
+import { useReveal } from "@/lib/gsap";
+import { Beat, Chapter } from "../ui/Section";
 import { Icon } from "../ui/Icon";
 import { Mascot } from "../ui/Mascot";
+import { Button } from "../ui/Button";
+import { Dialog } from "../ui/Dialog";
 import { ZaloHint } from "../ui/Zalo";
 
 export function Roadmap({ c }: { c: R }) {
   const root = useRef<HTMLElement | null>(null);
   const [tab, setTab] = useState(c.tracks[0]?.id ?? "");
+  const [view, setView] = useState<"path" | "sample">("path"); // mobile only; desktop shows both
+  const [full, setFull] = useState(false);
   useReveal(root);
-
-  // the walking mascot follows scroll progress along the path
-  useChapterAnimation(root, () => {
-    if (!root.current?.querySelector("[data-path]")) return;
-    gsap.fromTo("[data-walker]", { left: "0%" }, {
-      left: "92%", ease: "none",
-      scrollTrigger: { trigger: "[data-path]", start: "top 85%", end: "bottom 35%", scrub: 0.6 },
-    });
-  }, [tab]);
-
   const track = c.tracks.find((t) => t.id === tab) ?? c.tracks[0];
 
   return (
-    <Section id="roadmap" tone="orange" sectionRef={root} labelledBy="roadmap-title" className="section-pad">
-      <div className="container-x relative z-10">
-        <div className="mb-8 text-center">
-          <h2 id="roadmap-title" data-reveal className="mx-auto max-w-3xl text-[clamp(2rem,5vw,3.5rem)] font-extrabold">{c.title}</h2>
-          <p data-reveal className="mt-3 text-xl font-semibold">{c.intro}</p>
+    <Chapter id="roadmap" sectionRef={root} labelledBy="roadmap-title">
+      <Beat tone="orange">
+        <div className="max-w-3xl">
+          <h2 id="roadmap-title" data-reveal className="h-beat">{c.title}</h2>
+          <p data-reveal className="t-lead mt-1 hidden md:block">{c.intro}</p>
         </div>
 
         {!track ? (
-          <p className="card mx-auto max-w-2xl p-6 text-center text-lg font-semibold">{c.emptyNote}</p>
+          <p className="card max-w-2xl p-5 text-lg font-semibold">{c.emptyNote}</p>
         ) : (
           <>
-            <div role="tablist" aria-label="Chọn môn" className="mb-8 flex justify-center gap-3">
+            <div role="tablist" aria-label="Chọn môn" className="flex justify-center gap-2 md:gap-3">
               {c.tracks.map((t) => (
-                <button
-                  key={t.id} role="tab" type="button" aria-selected={tab === t.id} aria-controls={`panel-${t.id}`} id={`tab-${t.id}`}
-                  onClick={() => setTab(t.id)}
-                  className={`btn ${tab === t.id ? "" : "btn-ghost"}`}
-                >
-                  <Icon name={t.icon} size={22} />{t.label}
+                <button key={t.id} role="tab" type="button" aria-selected={tab === t.id} aria-controls={`panel-${t.id}`} id={`tab-${t.id}`} onClick={() => setTab(t.id)} className={`btn !px-3 !py-2 text-base ${tab === t.id ? "" : "btn-ghost"}`}>
+                  <Icon name={t.icon} size={20} />{t.label}
                 </button>
               ))}
             </div>
 
-            <div role="tabpanel" id={`panel-${track.id}`} aria-labelledby={`tab-${track.id}`} className="grid gap-8">
-              <div data-path className="relative px-2 pt-14 pb-4">
-                <div data-walker className="absolute top-0 -translate-x-1/2"><Mascot mood="happy" size={64} /></div>
-                <ol className="relative grid gap-4 md:grid-flow-col md:auto-cols-fr">
-                  <span aria-hidden="true" className="absolute top-8 right-6 left-6 hidden h-2 rounded-full bg-cocoa md:block" />
-                  {track.levels.map((l, i) => (
-                    <li key={l.name} className="relative flex gap-4 md:flex-col md:items-center md:text-center">
-                      <span className="z-10 grid h-16 w-16 shrink-0 place-items-center rounded-full border-[3px] border-cocoa bg-sun-500 font-display text-2xl font-extrabold shadow-[0_4px_0_#4d2a00]">{i + 1}</span>
-                      <div className="card px-4 py-3 text-left">
-                        <h3 className="text-xl font-extrabold">{l.name}</h3>
-                        <p className="text-base">{l.summary}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </div>
+            <div role="tablist" aria-label="Chọn nội dung" className="flex gap-2 md:hidden">
+              {([["path", "Lộ trình"], ["sample", c.sampleLabel]] as const).map(([v, l]) => (
+                <button key={v} role="tab" type="button" aria-selected={view === v} onClick={() => setView(v)} className={`btn !min-h-11 !py-1 text-base ${view === v ? "btn-zalo" : "btn-ghost"}`}>{l}</button>
+              ))}
+            </div>
 
-              <article className="card mx-auto w-full max-w-3xl p-6 md:p-8">
-                <p className="font-display text-lg font-bold">{c.sampleLabel}</p>
-                <h3 className="text-2xl font-extrabold md:text-3xl">{track.sample.title}</h3>
-                <dl className="mt-4 space-y-3">
-                  <div><dt className="font-extrabold">🎯 Mục tiêu</dt><dd>{track.sample.goal}</dd></div>
-                  <div><dt className="font-extrabold">📚 Nội dung</dt><dd>{track.sample.content}</dd></div>
-                  <div><dt className="font-extrabold">✏️ Bài tập</dt><dd>{track.sample.exercise}</dd></div>
+            <div role="tabpanel" id={`panel-${track.id}`} aria-labelledby={`tab-${track.id}`} className="grid w-full max-w-5xl gap-4 text-left md:grid-cols-[1fr_1fr] md:gap-6">
+              <ol className={`${view === "path" ? "grid" : "hidden"} gap-2 md:grid md:gap-3`}>
+                {track.levels.map((l, i) => (
+                  <li key={l.name} className="card flex items-center gap-3 p-3 md:p-4">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border-[3px] border-cocoa bg-sun-500 font-display text-xl font-extrabold">{i + 1}</span>
+                    <div className="min-w-0">
+                      <h3 className="text-lg font-extrabold md:text-xl">{l.name}</h3>
+                      <p className="text-sm md:text-base">{l.summary}</p>
+                    </div>
+                    {i === 0 && <span className="anim-bob ml-auto hidden shrink-0 md:block"><Mascot mood="happy" size={44} /></span>}
+                  </li>
+                ))}
+              </ol>
+
+              <article className={`card flex-col gap-2 p-4 md:flex md:p-5 ${view === "sample" ? "flex" : "hidden"}`}>
+                <p className="font-display text-base font-bold">{c.sampleLabel}</p>
+                <h3 className="text-xl font-extrabold md:text-2xl">{track.sample.title}</h3>
+                <dl className="space-y-1">
+                  <div><dt className="font-extrabold">🎯 Mục tiêu</dt><dd className="line-clamp-2">{track.sample.goal}</dd></div>
+                  <div><dt className="font-extrabold">📚 Nội dung</dt><dd className="line-clamp-2">{track.sample.content}</dd></div>
+                  <div><dt className="font-extrabold">✏️ Bài tập</dt><dd className="line-clamp-2">{track.sample.exercise}</dd></div>
                 </dl>
+                <Button variant="ghost" icon="book" className="mt-1 self-start !py-2" aria-haspopup="dialog" onClick={() => setFull(true)}>Xem đầy đủ</Button>
               </article>
             </div>
+            <Dialog open={full} onClose={() => setFull(false)} title={track.sample.title}>
+              <dl className="space-y-3">
+                <div><dt className="font-extrabold">🎯 Mục tiêu</dt><dd>{track.sample.goal}</dd></div>
+                <div><dt className="font-extrabold">📚 Nội dung</dt><dd>{track.sample.content}</dd></div>
+                <div><dt className="font-extrabold">✏️ Bài tập</dt><dd>{track.sample.exercise}</dd></div>
+              </dl>
+            </Dialog>
           </>
         )}
         <ZaloHint text={c.zaloHint} />
-      </div>
-    </Section>
+      </Beat>
+    </Chapter>
   );
 }

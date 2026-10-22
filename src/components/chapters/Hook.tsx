@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import type { Hook as HookContent } from "@/content/types";
 import { gsap, useChapterAnimation } from "@/lib/gsap";
 import { useMotionMode, useNearViewport } from "@/lib/motion";
-import { Section } from "../ui/Section";
+import { Beat, Chapter } from "../ui/Section";
 import { Mascot, type Mood } from "../ui/Mascot";
 import { Icon } from "../ui/Icon";
 import { ZaloHint } from "../ui/Zalo";
@@ -23,24 +23,20 @@ export function Hook({ c }: { c: HookContent }) {
   const [picked, setPicked] = useState<number | null>(null);
   const [solved, setSolved] = useState(false);
   const bind = useCallback((h: MatterHandle | null) => { matter.current = h; }, []);
-
   const setRefs = (el: HTMLElement | null) => { root.current = el; setNearRef(el); };
 
   useChapterAnimation(root, () => {
     const tl = gsap.timeline({ defaults: { ease: "back.out(1.7)" } });
-    tl.from("[data-word]", { y: 60, opacity: 0, rotate: 6, duration: 0.6, stagger: 0.07 })
-      .from("[data-seq]", { scale: 0, opacity: 0, duration: 0.4, stagger: 0.08 }, "-=0.2")
-      .from("[data-opt]", { y: 30, opacity: 0, duration: 0.4, stagger: 0.08 }, "-=0.2")
-      .from("[data-mascot]", { y: 80, opacity: 0, scale: 0.6, duration: 0.7 }, "-=0.6");
-    // scroll is the reward: mascot grows and drifts as the user leaves the hook
-    gsap.to("[data-mascot]", { y: -60, scale: 1.15, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } });
+    tl.from("[data-word]", { y: 40, opacity: 0, rotate: 5, duration: 0.55, stagger: 0.06 })
+      .from("[data-seq]", { scale: 0, opacity: 0, duration: 0.35, stagger: 0.07 }, "-=0.2")
+      .from("[data-opt]", { y: 24, opacity: 0, duration: 0.35, stagger: 0.07 }, "-=0.2")
+      .from("[data-mascot]", { y: 50, opacity: 0, scale: 0.6, duration: 0.6 }, "-=0.5");
   });
 
   const choose = (i: number) => {
     setPicked(i);
-    if (i === c.puzzle.answerIndex) {
-      setSolved(true); setMood("cheer"); matter.current?.burst(12);
-    } else {
+    if (i === c.puzzle.answerIndex) { setSolved(true); setMood("cheer"); matter.current?.burst(10); }
+    else {
       setMood("confused");
       gsap.fromTo(`[data-opt="${i}"]`, { x: -6 }, { x: 0, duration: 0.5, ease: "elastic.out(1,0.3)" });
     }
@@ -48,22 +44,25 @@ export function Hook({ c }: { c: HookContent }) {
 
   const words = c.title.split(" ");
   return (
-    <Section id="hook" tone="hook" first sectionRef={setRefs} labelledBy="hook-title" className="min-h-[calc(100svh-4rem)]">
-      {mode === "full" && near && <VantaScene />}
-      {mode !== "none" && near && <MatterScene bind={bind} />}
-      {mode !== "none" && near && <ParticlesScene id="hook-sparkles" count={mode === "full" ? 36 : 14} />}
-
-      <div className="container-x relative z-10 flex min-h-[inherit] flex-col items-center justify-center gap-6 px-4 py-16 text-center md:py-24">
-        <p className="rounded-full border-[3px] border-cocoa bg-cream px-4 py-1 font-display text-lg font-bold">{c.eyebrow}</p>
-        <h1 id="hook-title" className="max-w-4xl text-[clamp(2.4rem,7vw,5.2rem)] font-extrabold">
-          {words.map((w, i) => (
-            <span key={i} data-word className="mr-[0.25em] inline-block">{w}</span>
-          ))}
+    <Chapter id="hook" sectionRef={setRefs} labelledBy="hook-title">
+      <Beat
+        tone="hook"
+        scenes={
+          <>
+            {mode === "full" && near && <VantaScene />}
+            {mode === "full" && near && <MatterScene bind={bind} />}
+            {mode !== "none" && near && <ParticlesScene id="hook-sparkles" count={mode === "full" ? 30 : 10} />}
+          </>
+        }
+      >
+        <p className="only-tall rounded-full border-[3px] border-cocoa bg-cream px-4 py-1 font-display text-lg font-bold">{c.eyebrow}</p>
+        <h1 id="hook-title" className="h-hero max-w-4xl">
+          {words.map((w, i) => <span key={i} data-word className="mr-[0.25em] inline-block">{w}</span>)}
         </h1>
 
-        <div className="card flex flex-wrap items-center justify-center gap-3 px-5 py-4 md:gap-4">
+        <div className="card flex items-center justify-center gap-2 px-3 py-2 md:gap-3 md:px-5 md:py-3">
           {c.puzzle.sequence.map((s, i) => (
-            <span key={i} data-seq className={`grid h-14 min-w-14 place-items-center rounded-2xl border-[3px] border-cocoa px-3 font-display text-3xl font-extrabold ${s === "?" ? "bg-aqua" : "bg-sun-100"}`}>
+            <span key={i} data-seq className={`grid h-11 min-w-11 place-items-center rounded-xl border-[3px] border-cocoa px-2 font-display text-2xl font-extrabold md:h-14 md:min-w-14 md:text-3xl ${s === "?" ? "bg-aqua" : "bg-sun-100"}`}>
               {solved && s === "?" ? c.puzzle.options[c.puzzle.answerIndex] : s}
             </span>
           ))}
@@ -73,25 +72,24 @@ export function Hook({ c }: { c: HookContent }) {
           {c.puzzle.options.map((o, i) => (
             <button
               key={o} type="button" data-opt={i} onClick={() => choose(i)} aria-pressed={picked === i}
-              className={`btn ${picked === i ? (i === c.puzzle.answerIndex ? "btn-zalo" : "btn-ghost") : ""} min-w-20 text-2xl`}
+              className={`btn ${picked === i ? (i === c.puzzle.answerIndex ? "btn-zalo" : "btn-ghost") : ""} min-w-16 !py-2 text-xl md:min-w-20 md:text-2xl`}
             >
               {o}
             </button>
           ))}
         </div>
 
-        <p aria-live="polite" className="min-h-8 font-display text-xl font-bold">
-          {picked !== null ? (solved ? c.puzzle.correct : c.puzzle.wrong) : " "}
-        </p>
+        <p aria-live="polite" className="t-lead min-h-6 max-w-xl">{picked !== null ? (solved ? c.puzzle.correct : c.puzzle.wrong) : " "}</p>
 
-        <div data-mascot className="anim-floaty"><Mascot mood={mood} size={170} /></div>
-
-        <a href="#problem" className="flex flex-col items-center gap-1 font-display font-bold">
-          {c.scrollHint}
-          <span className="anim-bob grid h-10 w-10 place-items-center rounded-full border-[3px] border-cocoa bg-cream"><Icon name="arrow-down" size={20} /></span>
-        </a>
+        <div className="flex items-center justify-center gap-4 md:gap-6">
+          <div data-mascot className="anim-floaty shrink-0"><Mascot mood={mood} size={84} className="md:h-[clamp(72px,14svh,120px)] md:w-[clamp(72px,14svh,120px)]" /></div>
+          <a href="#problem" className="flex items-center gap-3 font-display font-bold">
+            {c.scrollHint}
+            <span className="anim-bob grid h-10 w-10 shrink-0 place-items-center rounded-full border-[3px] border-cocoa bg-cream"><Icon name="arrow-down" size={20} /></span>
+          </a>
+        </div>
         <ZaloHint text={c.zaloHint} />
-      </div>
-    </Section>
+      </Beat>
+    </Chapter>
   );
 }
