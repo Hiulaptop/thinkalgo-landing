@@ -1,0 +1,12 @@
+{
+  "status": "ready",
+  "id": "turning-point",
+  "title": "Nghĩ có phương pháp thì bài khó cũng gọn",
+  "steps": [
+    { "icon": "puzzle", "title": "Chia nhỏ", "text": "Bài to thành những mẩu nhỏ dễ xử lý." },
+    { "icon": "sparkle", "title": "Tìm quy luật", "text": "Nhìn ra cái lặp lại bên trong." },
+    { "icon": "check", "title": "Giải gọn", "text": "Ghép lại thành lời giải ngắn, đẹp." }
+  ],
+  "punchline": "Đó là tư duy thuật toán.",
+  "zaloHint": "Muốn biết lớp dạy tư duy này thế nào? Hỏi Zalo"
+}

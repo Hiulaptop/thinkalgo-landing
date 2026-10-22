@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "validate:content": "node scripts/validate-content.mjs",
+    "prebuild": "npm run validate:content"
   },
   "dependencies": {
     "@tsparticles/engine": "^4.4.0",

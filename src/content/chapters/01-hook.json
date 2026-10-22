@@ -1,0 +1,15 @@
+{
+  "status": "ready",
+  "id": "hook",
+  "title": "Bạn có bẻ khoá được con số bí mật này không?",
+  "eyebrow": "Thử trước, hiểu sau",
+  "puzzle": {
+    "sequence": ["2", "4", "8", "16", "?"],
+    "options": ["24", "32", "20"],
+    "answerIndex": 1,
+    "correct": "Chuẩn rồi! Mỗi số gấp đôi số trước.",
+    "wrong": "Gần được rồi, thử lại nhé! Mỗi số liên quan số trước thế nào nhỉ?"
+  },
+  "scrollHint": "Cuộn để biết thêm",
+  "zaloHint": "Muốn thử thêm câu đố? Nhắn Zalo cho tụi mình"
+}

@@ -1,0 +1,8 @@
+{
+  "status": "ready",
+  "items": [
+    { "label": "Chương trình", "target": "journeys" },
+    { "label": "Giảng viên", "target": "teachers" },
+    { "label": "Phụ huynh", "target": "parents" }
+  ]
+}

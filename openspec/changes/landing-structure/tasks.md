@@ -2,9 +2,9 @@
 
 ## 1. Cấu trúc nội dung JSON (spec `landing-content`)
 
-- [ ] 1.1 Tạo `src/content/` với các file JSON ở design D1 (giá trị `placeholder` cho mục chưa có) và kiểu TypeScript tương ứng; xác nhận bằng `npm run typecheck`
-- [ ] 1.2 Viết `scripts/validate-content.mjs` + script `validate:content`, gắn trước `build`; xác nhận bằng cách chạy lệnh trên dữ liệu hợp lệ (pass) và với một trường bị xoá tạm thời (fail, nêu đúng file/trường), rồi khôi phục
-- [ ] 1.3 Tạo `public/` cho hình và `media.json` (id, đường dẫn, alt, kích thước); xác nhận script kiểm tra bắt lỗi thiếu file ảnh
+- [x] 1.1 Tạo `src/content/` với các file JSON ở design D1 (giá trị `placeholder` cho mục chưa có) và kiểu TypeScript tương ứng; xác nhận bằng `npm run typecheck`
+- [x] 1.2 Viết `scripts/validate-content.mjs` + script `validate:content`, gắn trước `build`; xác nhận bằng cách chạy lệnh trên dữ liệu hợp lệ (pass) và với một trường bị xoá tạm thời (fail, nêu đúng file/trường), rồi khôi phục
+- [x] 1.3 Tạo `public/` cho hình và `media.json` (id, đường dẫn, alt, kích thước); xác nhận script kiểm tra bắt lỗi thiếu file ảnh
 
 ## 2. Khung trang, SEO và điều hướng (spec `landing-story`, `landing-content`)
 
