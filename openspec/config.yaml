@@ -1,0 +1,42 @@
+schema: spec-driven
+
+context: |
+  Next.js 15 (App Router) landing page theo phong cách Scroll-Storytelling (xem design.md).
+  Thư viện: GSAP, Lenis, PixiJS, Vanta.js, Matter.js, tsParticles.
+  Luật agent ở AGENTS.md: xác nhận kiến thức với nguồn chính thống (Context7), UI phải vẽ và được approve trước khi làm, không tự viết test.
+rules:
+  design:
+    - Với thay đổi UI phải có wireframe/storyboard từng beat cuộn và bản vẽ responsive
+  tasks:
+    - Không thêm task viết test trừ khi được yêu cầu hoặc đã được duyệt kịch bản test
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
