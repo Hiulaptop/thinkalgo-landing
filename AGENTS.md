@@ -14,9 +14,26 @@
 | Đồ hoạ / hiệu ứng | PixiJS `8.22`, Vanta.js `0.5.24` (+ Three.js `0.186`), Matter.js `0.20`, tsParticles `4.4` (`@tsparticles/react`, `@tsparticles/slim`, `@tsparticles/engine`) |
 | Spec-driven | OpenSpec (`@fission-ai/openspec` 1.14, schema `spec-driven`) |
 | Node / npm | Node 22, npm 10 |
-| Cấu trúc | `src/app` (routes), `openspec/` (specs + changes), `.claude/` (OpenSpec skills/commands) |
+| Cấu trúc | `src/app` (routes, `actions.ts` = Server Action đăng ký), `src/content` (**toàn bộ nội dung cứng dạng JSON** + `types.ts` + `index.ts`), `src/components` (`chapters/`, `scenes/`, `ui/`), `src/lib`, `scripts/validate-content.mjs`, `openspec/`, `.claude/` |
+| Font | Nunito (thân bài) + Baloo 2 (tiêu đề) qua `next/font/google`, subset `vietnamese` |
 
-Lệnh: `npm run dev` · `npm run build` · `npm run lint` · `npm run typecheck`.
+Lệnh: `npm run dev` · `npm run build` (tự chạy `validate:content` trước) · `npm run lint` · `npm run typecheck` · `npm run validate:content`.
+
+### Nội dung & cấu hình (đã triển khai theo change `landing-structure`)
+
+- **Chữ, link, FAQ, giảng viên, giáo án, tham chiếu hình đều nằm trong `src/content/*.json`**; không viết cứng trong component. Hình khai báo trong `media.json` (id → src/alt/width/height), file thật ở `public/`.
+- Mục chưa có nội dung thật có `"status": "placeholder"`: **ẩn ở bản production** (đọc lúc *build*). Để xem thử, build/chạy với `SHOW_PLACEHOLDERS=1`. `validate:content` in cảnh báo cho từng placeholder.
+- Việc cần chủ trung tâm cung cấp: link Zalo chat + nhóm phụ huynh (`contact.json`, đang là `https://zalo.me/`), giảng viên + thành tích (`07-teachers.json`), lộ trình + giáo án mẫu (`06-roadmap.json`), FAQ (`08-parents.json`), tên/slogan/URL thật (`site.json`), ảnh OG (`public/og.png` là ảnh tạm, thay bằng ảnh thương hiệu thật nếu có).
+- Biến môi trường (xem `.env.example`): `NEXT_PUBLIC_SITE_URL`, `REGISTRATION_WEBHOOK_URL` (webhook JSON nhận `{name, phone, submittedAt, source}`; **bắt buộc ở production**, thiếu thì form báo lỗi và gợi ý Zalo), `SHOW_PLACEHOLDERS`.
+- Zalo: `contact.json` chỉ được kiểm tra là URL `https` thuộc `zalo.me`. **Định dạng link/QR/widget OA chưa được xác nhận với tài liệu chính thức của Zalo** (không tìm thấy trang chính thức nói về định dạng này) — dán đúng link mà Zalo cấp cho trung tâm.
+
+### Ghi chú kỹ thuật đã xác nhận (đối chiếu README/typings của đúng version đã cài)
+
+- Lenis 1.3: nối GSAP bằng `lenis.on('scroll', ScrollTrigger.update)` + `gsap.ticker.add(t => lenis.raf(t*1000))` + `lagSmoothing(0)` (`src/components/SmoothScroll.tsx`).
+- PixiJS 8: `new Application()` rồi `await app.init(...)`.
+- tsParticles 4.4: `ParticlesProvider` yêu cầu `init` là **tham chiếu ổn định** (hàm cấp module), nếu không sẽ throw lúc chạy.
+- Vanta 0.5.24 không có typings; truyền `THREE` từ npm vào option (`three` 0.186 chạy được với effect `CLOUDS`, đã kiểm tra render trong Chromium).
+- CSS tuỳ chỉnh (`.btn`, `.card`, ...) phải nằm trong `@layer components`, nếu không sẽ đè utility của Tailwind v4.
 
 > Version ở trên là version đã cài tại thời điểm khởi tạo. Nguồn thật là `package.json` / `package-lock.json`. Nếu lệch, cập nhật bảng này trong cùng commit.
 > Lưu ý: `vanta` chưa khai báo peer dependency cho `three` — cần xác nhận phiên bản `three` tương thích với tài liệu chính thống trước khi dùng. Vanta, tsParticles, PixiJS, Matter.js, GSAP chạy phía client: bọc trong client component, khởi tạo trong `useEffect`/`gsap.context`/`useGSAP`-style và **dọn dẹp khi unmount**.
