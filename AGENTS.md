@@ -14,7 +14,7 @@
 | Đồ hoạ / hiệu ứng | PixiJS `8.22`, Vanta.js `0.5.24` (+ Three.js `0.186`), Matter.js `0.20`, tsParticles `4.4` (`@tsparticles/react`, `@tsparticles/slim`, `@tsparticles/engine`) |
 | Spec-driven | OpenSpec (`@fission-ai/openspec` 1.14, schema `spec-driven`) |
 | Node / npm | Node 22, npm 10 |
-| Cấu trúc | `src/app` (routes, `actions.ts` = Server Action đăng ký), `src/content` (**toàn bộ nội dung cứng dạng JSON** + `types.ts` + `index.ts`), `src/components` (`chapters/`, `scenes/`, `ui/`), `src/lib`, `scripts/validate-content.mjs`, `openspec/`, `.claude/` |
+| Cấu trúc | `src/app` (routes, `actions.ts` = Server Action đăng ký), `src/content` (**toàn bộ nội dung cứng dạng JSON** + `types.ts` + `index.ts`), `src/components` (`chapters/`, `scenes/`, `ui/` gồm `Beat`/`Chapter`, `Carousel`, `Dialog`, `Button`, `Zalo`), `src/lib`, `scripts/validate-content.mjs`, `openspec/`, `.claude/` |
 | Font | Nunito (thân bài) + Baloo 2 (tiêu đề) qua `next/font/google`, subset `vietnamese` |
 
 Lệnh: `npm run dev` · `npm run build` (tự chạy `validate:content` trước) · `npm run lint` · `npm run typecheck` · `npm run validate:content`.
@@ -33,6 +33,7 @@ Lệnh: `npm run dev` · `npm run build` (tự chạy `validate:content` trướ
 - PixiJS 8: `new Application()` rồi `await app.init(...)`.
 - tsParticles 4.4: `ParticlesProvider` yêu cầu `init` là **tham chiếu ổn định** (hàm cấp module), nếu không sẽ throw lúc chạy.
 - Vanta 0.5.24 không có typings; truyền `THREE` từ npm vào option (`three` 0.186 chạy được với effect `CLOUDS`, đã kiểm tra render trong Chromium).
+- Bố cục: mỗi `Beat` cao `var(--safe-h)`; nội dung dày chia bằng `Carousel`/tab/`Dialog`/stepper mobile; gợi ý Zalo cuối chương chỉ hiện trên desktop (mobile dùng thanh Zalo dưới). Chương pin bắt đầu ngay dưới nav (`navHeight()`).
 - CSS tuỳ chỉnh (`.btn`, `.card`, ...) phải nằm trong `@layer components`, nếu không sẽ đè utility của Tailwind v4.
 
 > Version ở trên là version đã cài tại thời điểm khởi tạo. Nguồn thật là `package.json` / `package-lock.json`. Nếu lệch, cập nhật bảng này trong cùng commit.

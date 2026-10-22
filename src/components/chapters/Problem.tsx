@@ -2,6 +2,7 @@
 import { useRef } from "react";
 import type { Problem as ProblemContent } from "@/content/types";
 import { gsap, navHeight, useChapterAnimation } from "@/lib/gsap";
+import { useMotionMode } from "@/lib/motion";
 import { Beat, Chapter } from "../ui/Section";
 import { Mascot } from "../ui/Mascot";
 import { ZaloHint } from "../ui/Zalo";
@@ -11,6 +12,7 @@ const right = ["∑ ???", "x² − 4", "3 ? 9", "???"];
 
 export function Problem({ c }: { c: ProblemContent }) {
   const root = useRef<HTMLElement | null>(null);
+  const mode = useMotionMode();
 
   useChapterAnimation(root, () => {
     const tl = gsap.timeline({
@@ -40,7 +42,7 @@ export function Problem({ c }: { c: ProblemContent }) {
           {c.lines.map((l) => <li key={l} data-line>{l}</li>)}
         </ul>
         <div className="relative h-[96px] w-[96px] shrink-0 md:h-[140px] md:w-[140px]">
-          <div data-mascot-a className="anim-bob absolute inset-0"><Mascot mood="think" size={96} className="h-full w-full" /></div>
+          {mode !== "none" && <div data-mascot-a className="anim-bob absolute inset-0"><Mascot mood="think" size={96} className="h-full w-full" /></div>}
           <div data-mascot-b className="absolute inset-0"><Mascot mood="confused" size={96} className="h-full w-full" /></div>
         </div>
         <ZaloHint text={c.zaloHint} />

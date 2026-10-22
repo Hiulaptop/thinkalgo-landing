@@ -210,20 +210,16 @@ Với từng chương × 6 kích thước ở §5.3:
 4. Dòng "Cuộn để biết thêm" và gợi ý Zalo cuối chương nhìn thấy đầy đủ.
 5. Báo cáo số đo và ảnh cho người dùng; chương nào không đạt thì nói rõ, không báo "xong".
 
-### 5.8 Tình trạng đã biết (đo trên bản `landing-structure`, chưa đạt)
+### 5.8 Kết quả đo hiện tại (sau change `fit-viewport-layout`)
 
-Chiều cao nội dung vượt `safe-h` (≈ 700px trên 1366×768, ≈ 500px trên 360×640):
+Đo bằng Playwright/Chromium ở 6 kích thước §5.3, với cả chế độ có animation, `prefers-reduced-motion` và bản production không placeholder; chương pin đo cả ở trạng thái cuối. Tiêu chí: chiều cao nội dung ≤ `safe-h` trừ đệm, chữ nằm trong vùng an toàn, chữ không dưới nút nổi Zalo, chữ không giao với thẻ/nút/ô nhập/linh vật khác.
 
-| Chương | Desktop 1366×768 | Mobile 390×844 |
+| Kết quả | Desktop | Mobile |
 | --- | --- | --- |
-| Hook | vượt (≈ 1196px) | vượt (≈ 1126px) |
-| Hành trình | đạt (≈ 537px) | vượt (≈ 930px) |
-| Lộ trình | vượt (≈ 972px) | vượt (≈ 1171px) |
-| Giảng viên | vượt (≈ 1168px) | vượt (≈ 1188px) |
-| Phụ huynh | vượt (≈ 820px) | vượt (≈ 1583px) |
-| Đăng ký | vượt (≈ 934px) | vượt (≈ 1174px) |
+| Số beat | 10 | 12 |
+| Beat vượt `safe-h` hoặc có chữ dính | 0 / 10 | 0 / 12 |
 
-Các chương pin (Vấn đề, Bước ngoặt, Một buổi học) cũng có nguy cơ bị cắt đáy trên màn thấp. Ngoài ra chữ dính vào mascot, bóng nền và nút Zalo ở nhiều chương. Việc sửa phải đi qua một OpenSpec change riêng (vẽ lại bố cục theo §5.6, được duyệt rồi mới làm).
+Cách tự đo lại: script đo là công cụ tạm (không nằm trong repo, `AGENTS.md` §5); khi cần, viết lại theo checklist §5.7.
 
 ## 6. Quy trình cho mỗi section
 
