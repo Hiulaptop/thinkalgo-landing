@@ -22,13 +22,20 @@ export default function MatterScene({ bind }: { bind?: (h: MatterHandle | null) 
     let floor: Matter.Body | undefined;
     const meta = new Map<number, { label: string; color: string; r: number }>();
 
+    // Bubbles live only in the side lanes (design.md §5.5: decor never sits under text)
+    const BANDS: [number, number][] = [[0, 0.1], [0.9, 1]];
+    let walls: Matter.Body[] = [];
     const layout = () => {
       w = parent.clientWidth; h = parent.clientHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (floor) Matter.Composite.remove(engine.world, floor);
+      Matter.Composite.remove(engine.world, [floor, ...walls].filter(Boolean) as Matter.Body[]);
       floor = Matter.Bodies.rectangle(w / 2, h + 30, w * 2, 60, { isStatic: true });
-      Matter.Composite.add(engine.world, floor);
+      walls = BANDS.flatMap(([a, b]) => [
+        Matter.Bodies.rectangle(a * w - 30 + (a === 0 ? -1 : 0), h / 2, 60, h * 3, { isStatic: true }),
+        Matter.Bodies.rectangle(b * w + 30 + (b === 1 ? 1 : 0), h / 2, 60, h * 3, { isStatic: true }),
+      ]);
+      Matter.Composite.add(engine.world, [floor, ...walls]);
     };
     layout();
     const ro = new ResizeObserver(layout);
@@ -36,12 +43,13 @@ export default function MatterScene({ bind }: { bind?: (h: MatterHandle | null) 
 
     const spawn = () => {
       if (!w) return;
-      const r = 20 + Math.random() * 18;
-      const b = Matter.Bodies.circle(r + Math.random() * (w - 2 * r), -r, r, { restitution: 0.55, friction: 0.05 });
+      const r = Math.min(14 + Math.random() * 8, w * 0.045);
+      const [a, z] = BANDS[Math.floor(Math.random() * BANDS.length)];
+      const b = Matter.Bodies.circle(a * w + r + Math.random() * Math.max(1, (z - a) * w - 2 * r), -r, r, { restitution: 0.5, friction: 0.05 });
       meta.set(b.id, { label: LABELS[Math.floor(Math.random() * LABELS.length)], color: COLORS[Math.floor(Math.random() * COLORS.length)], r });
       Matter.Composite.add(engine.world, b);
       const bodies = Matter.Composite.allBodies(engine.world).filter((x) => !x.isStatic);
-      if (bodies.length > 28) {
+      if (bodies.length > 20) {
         Matter.Composite.remove(engine.world, bodies[0]);
         meta.delete(bodies[0].id);
       }
@@ -81,5 +89,5 @@ export default function MatterScene({ bind }: { bind?: (h: MatterHandle | null) 
     };
   }, [bind]);
 
-  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full opacity-80" />;
+  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full opacity-90" />;
 }

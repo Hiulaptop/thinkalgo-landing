@@ -37,3 +37,6 @@ export function useReveal(ref: RefObject<HTMLElement | null>) {
     });
   });
 }
+
+/** Height of the sticky nav; pinned beats start right below it. */
+export const navHeight = () => document.querySelector("header")?.getBoundingClientRect().height ?? 0;

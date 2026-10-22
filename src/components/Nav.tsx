@@ -22,8 +22,8 @@ export function Nav() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b-[3px] border-cocoa bg-cream/95 backdrop-blur">
-      <div className="container-x flex items-center justify-between gap-4 px-4 py-2">
+    <header className="sticky top-0 z-50 border-b-[3px] border-cocoa bg-cream" style={{ height: "var(--nav-h)" }}>
+      <div className="container-x flex h-full items-center justify-between gap-4 px-4">
         <a href="#hook" className="flex items-center gap-2 font-display text-2xl font-extrabold" aria-label={`${site.name} — về đầu trang`}>
           <span className="grid h-10 w-10 place-items-center rounded-full border-[3px] border-cocoa bg-sun-500"><Icon name="bulb" size={22} /></span>
           {site.name}
@@ -44,14 +44,14 @@ export function Nav() {
 
         <button
           type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Đóng menu" : "Mở menu"}
-          className="btn btn-ghost !h-12 !w-12 !p-0 md:!hidden"
+          className="btn btn-ghost !h-11 !w-11 !min-h-0 !p-0 md:!hidden"
         >
           <Icon name={open ? "close" : "menu"} />
         </button>
       </div>
 
       {open && (
-        <div id="mobile-menu" className="border-t-[3px] border-cocoa bg-cream px-4 pb-4 md:hidden">
+        <div id="mobile-menu" className="absolute inset-x-0 top-full border-b-[3px] border-cocoa bg-cream px-4 pb-4 md:hidden">
           <ul className="flex flex-col gap-1 py-2">
             {nav.items.map((i) => (
               <li key={i.target}>

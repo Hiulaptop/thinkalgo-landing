@@ -38,3 +38,16 @@ export function useNearViewport<T extends Element>(rootMargin = "10% 0px") {
   }, [el, rootMargin]);
   return [setEl, near] as const;
 }
+
+/** Viewport < 768px. False on the server/first render, then updates. */
+export function useIsMobile(): boolean {
+  const [m, setM] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const u = () => setM(mq.matches);
+    u();
+    mq.addEventListener("change", u);
+    return () => mq.removeEventListener("change", u);
+  }, []);
+  return m;
+}

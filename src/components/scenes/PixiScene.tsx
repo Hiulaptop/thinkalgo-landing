@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { Application, Container, Graphics } from "pixi.js";
 
 const COLORS = [0xf2a900, 0xff9100, 0xffffff, 0xf9e6a8, 0x4d2a00];
-const N = 28;
+const N = 24;
 
 /** Tangled squares settle into a tidy grid as `progress.current` goes 0 → 1 (PixiJS v8 async init). */
 export default function PixiScene({ progress }: { progress: { current: number } }) {
@@ -36,16 +36,19 @@ export default function PixiScene({ progress }: { progress: { current: number } 
         const p = progress.current;
         const t = a.ticker.lastTime / 1000;
         const { width: w, height: h } = a.screen;
-        const cols = 7, rows = Math.ceil(N / cols), gap = 56;
-        const gx = (w - (cols - 1) * gap) / 2, gy = (h - (rows - 1) * gap) / 2;
+        // squares live in the two 96px side lanes only (never under text): tangled → tidy 2×6 grids per side
+        const lane = Math.min(96, w * 0.08), gap = Math.max(26, Math.min(44, (h - 80) / 6));
         const e = p * p * (3 - 2 * p);
         items.forEach((it, i) => {
-          const tx = gx + (i % cols) * gap, ty = gy + Math.floor(i / cols) * gap;
-          const wx = it.sx * w + Math.sin(t + it.ph) * 14, wy = it.sy * h + Math.cos(t * 0.9 + it.ph) * 14;
+          const side = i % 2, k = Math.floor(i / 2), col = k % 2, row = Math.floor(k / 2);
+          const tx = (side === 0 ? lane / 2 : w - lane / 2) + (col - 0.5) * gap;
+          const ty = (h - 5 * gap) / 2 + row * gap;
+          const laneX = side === 0 ? it.sx * lane : w - lane + it.sx * lane;
+          const wx = laneX + Math.sin(t + it.ph) * 6, wy = it.sy * h + Math.cos(t * 0.9 + it.ph) * 10;
           it.g.x = wx + (tx - wx) * e;
           it.g.y = wy + (ty - wy) * e;
           it.g.rotation = it.rot * (1 - e) + Math.sin(t + it.ph) * 0.1 * (1 - e);
-          it.g.scale.set(0.8 + 0.4 * e);
+          it.g.scale.set(0.55 + 0.25 * e);
         });
       });
     })();

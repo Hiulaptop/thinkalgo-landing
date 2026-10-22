@@ -1,6 +1,11 @@
 @import "tailwindcss";
 
 :root {
+  /* viewport-fit-layout (design.md §5): safe-h = viewport minus fixed bars */
+  --nav-h: 56px;
+  --bar-h: calc(64px + env(safe-area-inset-bottom, 0px));
+  --safe-h: calc(100svh - var(--nav-h) - var(--bar-h));
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
   --sun-100: #f9e6a8;
   --sun-500: #f2a900;
   --sun-700: #cc6f00;
@@ -24,7 +29,12 @@
   --font-display: var(--font-title), var(--font-body), ui-rounded, system-ui, sans-serif;
 }
 
+@media (min-width: 768px) {
+  :root { --nav-h: 64px; --bar-h: 0px; }
+}
+
 html { scroll-behavior: auto; }
+section[id] { scroll-margin-top: var(--nav-h); }
 html.lenis, html.lenis body { height: auto; }
 .lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
 
@@ -43,6 +53,36 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; letter-spacing:
 :focus-visible { outline: 4px solid var(--aqua); outline-offset: 3px; border-radius: 12px; }
 
 @layer components {
+/* One beat = one safe viewport. Content must fit; the audit in design.md §5.7 verifies it. */
+.beat {
+  position: relative; display: flex; flex-direction: column; justify-content: center;
+  height: var(--safe-h); padding: var(--space-4) var(--space-4) var(--space-5); overflow: hidden;
+}
+@media (min-width: 768px) { .beat { padding: var(--space-5) 96px var(--space-6); } } /* 96px side lanes keep the floating Zalo button and decor clear of text */
+.beat::before { /* rounded top edge as pure decoration (no negative margins) */
+  content: ""; position: absolute; inset-inline: 0; top: 0; height: 28px; border-radius: 28px 28px 0 0; background: rgb(0 0 0 / .06); pointer-events: none;
+}
+.beat-inner { position: relative; z-index: 10; width: 100%; max-width: 72rem; margin-inline: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4); text-align: center; flex-shrink: 0; }
+@media (min-width: 768px) { .beat-inner { gap: var(--space-5); } }
+.h-beat { font-size: clamp(1.5rem, 3.4svh + 1.2vw, 3.4rem); font-weight: 800; }
+.h-hero { font-size: clamp(1.7rem, 4.2svh + 1.2vw, 4rem); font-weight: 800; }
+.only-tall { display: none; }
+@media (min-width: 768px) and (min-height: 820px) { .only-tall { display: block; } }
+.t-lead { font-size: clamp(1rem, 1.6svh + .5vw, 1.35rem); font-weight: 700; }
+
+/* Mobile stepper: cards share one grid cell and are cross-faded by GSAP (only set when motion is allowed) */
+.stack-grid { display: grid; width: 100%; }
+.stack-grid > * { grid-area: 1 / 1; }
+
+/* Horizontal snap carousel (CSS only) */
+.carousel { display: flex; gap: var(--space-4); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; width: 100%; padding: 4px 4px 10px; }
+.carousel::-webkit-scrollbar { display: none; }
+.carousel > * { flex: 0 0 100%; scroll-snap-align: center; min-width: 0; }
+@media (min-width: 768px) { .carousel[data-per-view="2"] > * { flex-basis: calc((100% - var(--space-4)) / 2); } .carousel[data-per-view="3"] > * { flex-basis: calc((100% - 2 * var(--space-4)) / 3); } }
+
+dialog.sheet { margin: auto; width: min(36rem, calc(100vw - 2rem)); max-height: calc(100svh - 2rem); padding: 0; background: var(--cream); color: var(--cocoa-900); border: 3px solid var(--cocoa-900); border-radius: 28px; box-shadow: 0 8px 0 var(--cocoa-900); }
+dialog.sheet::backdrop { background: rgb(77 42 0 / .55); }
+
 .section-pad { padding-block: clamp(4.5rem, 10vw, 8rem); padding-inline: 1rem; }
 .container-x { width: 100%; max-width: 72rem; margin-inline: auto; }
 

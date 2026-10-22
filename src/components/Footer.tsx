@@ -4,8 +4,8 @@ import { ZaloButton } from "./ui/Zalo";
 export function Footer() {
   const { site } = content;
   return (
-    <footer className="relative z-[2] -mt-10 rounded-t-[3rem] border-t-[3px] border-cocoa bg-cocoa px-4 pt-14 pb-28 text-cream md:pb-12">
-      <div className="container-x flex flex-col items-center gap-4 text-center">
+    <footer className="relative z-[2] border-t-[3px] border-cocoa bg-cocoa px-4 pt-8 text-cream md:pb-12">
+      <div className="container-x flex flex-col items-center gap-3 text-center" style={{ paddingBottom: "calc(var(--bar-h) + 1.5rem)" }}>
         <p className="font-display text-3xl font-extrabold">{site.name}</p>
         <p className="text-lg">{site.tagline}</p>
         <ZaloButton />

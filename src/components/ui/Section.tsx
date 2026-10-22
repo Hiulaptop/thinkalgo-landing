@@ -11,21 +11,23 @@ const tones = {
 } as const;
 export type Tone = keyof typeof tones;
 
-export function Section({
-  id, tone, children, className = "", first = false, sectionRef, labelledBy,
-}: {
-  id: string; tone: Tone; children: React.ReactNode; className?: string; first?: boolean;
-  sectionRef?: React.Ref<HTMLElement>; labelledBy?: string;
+/** A chapter: anchor target (nav) that may contain one or more Beats. */
+export function Chapter({ id, labelledBy, sectionRef, children }: {
+  id: string; labelledBy?: string; sectionRef?: React.Ref<HTMLElement>; children: React.ReactNode;
+}) {
+  return <section id={id} ref={sectionRef} aria-labelledby={labelledBy} className="relative">{children}</section>;
+}
+
+/** One screen: height = --safe-h (design.md §5). Decorative layers sit behind `.beat-inner`. */
+export function Beat({ tone, children, className = "", scenes, beatRef }: {
+  tone: Tone; children: React.ReactNode; className?: string; scenes?: React.ReactNode; beatRef?: React.Ref<HTMLDivElement>;
 }) {
   const t = tones[tone];
   return (
-    <section
-      id={id} ref={sectionRef} aria-labelledby={labelledBy}
-      className={`relative overflow-hidden ${t.bg} ${t.text} ${first ? "" : "-mt-10 rounded-t-[3rem]"} ${className}`}
-      style={{ zIndex: 1 }}
-    >
+    <div ref={beatRef} className={`beat ${t.bg} ${t.text} ${className}`}>
       <Blobs tone={t.blob} />
-      {children}
-    </section>
+      {scenes}
+      <div className="beat-inner">{children}</div>
+    </div>
   );
 }
