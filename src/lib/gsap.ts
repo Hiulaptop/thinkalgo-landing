@@ -30,9 +30,11 @@ export function useChapterAnimation(
 export function useReveal(ref: RefObject<HTMLElement | null>) {
   useChapterAnimation(ref, () => {
     gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el, i) => {
+      // No translate: items sit inside overflow containers (carousels) that would clip them, and
+      // anything starting low in a beat must never wait for extra scrolling to appear (design.md §5.2).
       gsap.from(el, {
-        y: 40, opacity: 0, scale: 0.94, rotate: (i % 2 ? 1 : -1) * 2, duration: 0.7, ease: "back.out(1.5)",
-        scrollTrigger: { trigger: el, start: "top 88%", once: true },
+        opacity: 0, scale: 0.94, rotate: (i % 2 ? 1 : -1) * 1.5, duration: 0.6, ease: "back.out(1.5)",
+        scrollTrigger: { trigger: el, start: "top bottom", once: true },
       });
     });
   });

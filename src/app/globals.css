@@ -102,7 +102,7 @@ dialog.sheet::backdrop { background: rgb(77 42 0 / .55); }
   background: var(--btn-bg); color: var(--btn-fg);
   border: 3px solid var(--cocoa-900); border-radius: 999px;
   box-shadow: 0 5px 0 var(--cocoa-900);
-  font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; line-height: 1.1;
+  font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; line-height: 1.1; white-space: nowrap;
   cursor: pointer; text-decoration: none; user-select: none;
   transition: transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease, background-color .18s ease;
 }
