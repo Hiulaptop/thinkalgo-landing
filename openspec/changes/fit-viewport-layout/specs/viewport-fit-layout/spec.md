@@ -90,8 +90,29 @@ Với chương pin, beat cuối SHALL hiển thị đầy đủ trong vùng an t
 - **THEN** bước cuối và phần lợi ích hiện đủ trong vùng an toàn trước khi cuộn tiếp sang chương sau
 
 ### Requirement: Gợi ý Zalo cuối chương theo thiết bị
-Gợi ý Zalo cuối chương SHALL hiển thị trên desktop; trên mobile SHALL không hiển thị và thanh Zalo dưới cố định SHALL luôn có mặt.
+Gợi ý Zalo cuối chương SHALL hiển thị trên desktop có chiều cao viewport trên 700px; trên mobile và trên cửa sổ thấp (chiều cao ≤ 700px) SHALL không hiển thị, và nút Zalo cố định (thanh dưới hoặc nút nổi) SHALL luôn có mặt.
 
 #### Scenario: Mobile
 - **WHEN** người dùng xem một chương trên mobile
 - **THEN** không có dòng gợi ý Zalo riêng của chương nhưng thanh "Chat Zalo" cố định vẫn hiện
+
+### Requirement: Cửa sổ thấp
+Khi chiều cao viewport không quá 700px, hệ thống SHALL vẫn đặt mọi beat vừa vùng an toàn bằng cách ẩn nội dung phụ và thu gọn thẻ, giữ khoảng cách nhìn thấy tối thiểu 16px, và SHALL không ẩn nội dung bắt buộc hay thu nhỏ chữ.
+
+#### Scenario: Cửa sổ 869×532
+- **WHEN** trang mở trong cửa sổ 869×532
+- **THEN** mọi beat nằm trọn trong vùng an toàn và câu hook, câu đố, lộ trình, form và dòng quyền riêng tư vẫn hiển thị
+
+### Requirement: Nội dung hiện ngay khi vào khung
+Mọi phần tử của một beat SHALL hiển thị đầy đủ ngay khi beat vào khung nhìn, không phụ thuộc cuộn thêm, và hiệu ứng vào SHALL không làm phần tử bị cắt trong vùng cuộn.
+
+#### Scenario: Phần tử nằm thấp trong beat
+- **WHEN** một beat hiển thị đủ trong vùng an toàn
+- **THEN** các phần tử ở nửa dưới của beat cũng đã hiển thị đầy đủ sau khi hiệu ứng vào kết thúc
+
+### Requirement: Neo cuộn đúng vị trí
+Việc bấm liên kết neo SHALL đưa đầu beat đích sát dưới thanh điều hướng mà không hiện phần của beat trước, và liên kết "Học thử" SHALL đưa tới beat chứa form.
+
+#### Scenario: Bấm Cuộn để biết thêm
+- **WHEN** người dùng bấm "Cuộn để biết thêm"
+- **THEN** đầu chương Vấn đề nằm sát dưới thanh điều hướng

@@ -170,7 +170,7 @@ safe-h = 100svh − chiều cao thanh điều hướng trên − chiều cao tha
 
 Một chương đạt khi vừa `safe-h` ở **cả 6 kích thước**. Mobile ngang không phải mục tiêu thiết kế nhưng trang không được vỡ.
 
-**Cửa sổ thấp (bắt buộc kiểm tra thêm).** Màn hình đầy đủ không phải là vùng nhìn thấy thật: thanh địa chỉ/tab của trình duyệt chiếm khoảng 100–120px, nên laptop 1366×768 chỉ còn ≈ 1366×650 và cửa sổ không phóng to có thể thấp hơn. Phải kiểm tra thêm: 1366×657, 1280×600, 1024×600, 1440×600, 869×532, 500×532 (và 768×1024, 600×800 để chắc không vỡ ở giữa).
+**Cửa sổ thấp (bắt buộc kiểm tra thêm).** Màn hình đầy đủ không phải là vùng nhìn thấy thật: thanh địa chỉ/tab của trình duyệt chiếm khoảng 100–120px, nên laptop 1366×768 chỉ còn ≈ 1366×650 và cửa sổ không phóng to có thể thấp hơn. Phải kiểm tra thêm: 1366×657, 1280×600, 1024×600, 1440×600, 869×532, 500×532 (và 768×1024, 600×800 để chắc không vỡ ở giữa). Thanh điều hướng không được xuống dòng chữ ở bất kỳ kích thước nào (dưới 1024px dùng nút menu).
 
 **Chế độ cửa sổ thấp (compact tier):** khi chiều cao viewport ≤ 700px (mọi chiều rộng), mức khoảng cách tối thiểu nhìn thấy là mức của mobile (16px) và được phép ẩn nội dung phụ (gợi ý Zalo cuối chương vì nút Zalo cố định vẫn còn, đoạn giới thiệu, icon trang trí, mô tả thứ cấp). **Không** được ẩn nội dung bắt buộc (câu hook, câu đố, lộ trình, form, dòng quyền riêng tư) và **không** được thu nhỏ chữ.
 
@@ -223,12 +223,19 @@ Với từng chương × 6 kích thước ở §5.3:
 
 ### 5.8 Kết quả đo hiện tại (sau change `fit-viewport-layout`)
 
-Đo bằng Playwright/Chromium ở 6 kích thước §5.3, với cả chế độ có animation, `prefers-reduced-motion` và bản production không placeholder; chương pin đo cả ở trạng thái cuối. Tiêu chí: chiều cao nội dung ≤ `safe-h` trừ đệm, chữ nằm trong vùng an toàn, chữ không dưới nút nổi Zalo, chữ không giao với thẻ/nút/ô nhập/linh vật khác.
+Đo bằng Playwright/Chromium ở **12 kích thước**: 6 kích thước chuẩn §5.3 và 6 cửa sổ thấp/trung gian (1366×657, 1280×600, 1024×600, 869×532, 500×532, 768×1024), ở cả chế độ có animation và `prefers-reduced-motion`; chương pin đo thêm ở trạng thái cuối. Các tiêu chí đã đo:
+
+- chiều cao nội dung ≤ `safe-h` trừ đệm; chữ nằm trong vùng an toàn, không dưới nút nổi Zalo;
+- chữ không giao với thẻ/nút/ô nhập/linh vật khác;
+- khoảng cách nhìn thấy (đã trừ bóng đổ) giữa các khối ≥ 16px (mobile và cửa sổ thấp) / 24px (desktop cao); chữ cách mép ngang, mép dưới và thanh nav đúng mức tối thiểu;
+- không còn phần tử nào bị ẩn/mờ sau khi hiệu ứng vào kết thúc (nội dung cuối màn hình phải hiện ngay khi beat vào khung);
+- bấm "Cuộn để biết thêm" và các liên kết trên thanh điều hướng đưa đầu beat đích sát dưới nav (lệch 0px).
 
 | Kết quả | Desktop | Mobile |
 | --- | --- | --- |
-| Số beat | 10 | 12 |
 | Beat vượt `safe-h` hoặc có chữ dính | 0 / 10 | 0 / 12 |
+
+Bài học đã ghi vào luật: (1) kích thước màn hình đầy đủ không phải vùng nhìn thật, luôn đo cả cửa sổ thấp; (2) khoảng cách phải tính từ mép nhìn thấy (gồm bóng đổ); (3) hiệu ứng hiện dần không được kích hoạt theo vị trí tương đối với màn hình mà làm lộ chậm nội dung cuối beat, và không được dịch chuyển trong vùng cuộn có `overflow`.
 
 Cách tự đo lại: script đo là công cụ tạm (không nằm trong repo, `AGENTS.md` §5); khi cần, viết lại theo checklist §5.7.
 
