@@ -5,7 +5,9 @@ Trang landing tĩnh, host thẳng trên GitHub Pages — không cần build.
 - `index.html` — nội dung trang
 - `styles.css` — toàn bộ style
 - `script.js` — menu, tab, form đăng ký + **`CONFIG`** ở đầu file (link Zalo, webhook nhận đăng ký)
-- `favicon.svg`, `og.png` — icon và ảnh chia sẻ
+- `assets/` — logo gốc (bản đứng, bản ngang ghép từ file gốc, biểu tượng riêng); `favicon.png`, `og.png` — icon và ảnh chia sẻ
+
+Giao diện theo ThinkAlgo Brand Guideline v3.0 (tone sáng): Draft Paper, Think Ink, Algo Gold; Quicksand / Plus Jakarta Sans / JetBrains Mono.
 
 ## Bật GitHub Pages
 
