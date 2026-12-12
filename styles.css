@@ -246,3 +246,7 @@ main { position: relative; z-index: 10; }
   .c-field { min-height: 44px !important; }
   .h-beat { font-size: clamp(1.375rem, 5svh, 2rem); }
 }
+
+/* ---------- Language switch (EN / VI) ---------- */
+.lang-link { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 10px; border-radius: 8px; font-family: var(--font-mono); font-size: .8125rem; font-weight: 600; letter-spacing: .08em; color: var(--graphite); text-decoration: none; transition: color .15s, background-color .15s; }
+.lang-link:hover { color: var(--think-ink); background: var(--surface-2); }

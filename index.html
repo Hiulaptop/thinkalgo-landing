@@ -1,19 +1,23 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FAFAF7">
-  <title>ThinkAlgo · Toán tư duy và Lập trình thi đấu</title>
-  <meta name="description" content="ThinkAlgo đào tạo Toán tư duy và Lập trình thi đấu cho học sinh 10–16 tuổi, do cựu học sinh chuyên Tin, chuyên Toán dẫn dắt. Thi đầu vào, học thử 1 buổi miễn phí, nhận xét và video ghi hình mỗi buổi.">
+  <title>ThinkAlgo · Math Thinking and Competitive Programming</title>
+  <meta name="description" content="ThinkAlgo teaches Math Thinking and Competitive Programming to students aged 10–16, led by alumni of specialized Informatics and Math high schools. Placement test, one free trial class, and written feedback plus a video recording after every class.">
   <link rel="canonical" href="https://thinkcode.vn/">
+  <link rel="alternate" hreflang="en" href="https://thinkcode.vn/">
+  <link rel="alternate" hreflang="vi" href="https://thinkcode.vn/vi/">
+  <link rel="alternate" hreflang="x-default" href="https://thinkcode.vn/">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="vi_VN">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="vi_VN">
   <meta property="og:site_name" content="ThinkAlgo">
   <meta property="og:url" content="https://thinkcode.vn/">
-  <meta property="og:title" content="ThinkAlgo · Toán tư duy và Lập trình thi đấu">
-  <meta property="og:description" content="Khai phóng tư duy; Định hình thời đại. Học thử 1 buổi miễn phí cùng cựu học sinh chuyên Tin, chuyên Toán.">
-  <meta property="og:image" content="https://thinkcode.vn/og.png">
+  <meta property="og:title" content="ThinkAlgo · Math Thinking and Competitive Programming">
+  <meta property="og:description" content="Unlock your thinking. Shape the future. Try one free class with alumni of specialized Informatics and Math high schools.">
+  <meta property="og:image" content="https://thinkcode.vn/og-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="ThinkAlgo · From Math Thinking to Code">
@@ -24,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
   <link rel="stylesheet" href="styles.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","name":"ThinkAlgo","slogan":"Khai phóng tư duy; Định hình thời đại.","url":"https://thinkcode.vn/","logo":"https://thinkcode.vn/assets/logo.png","description":"ThinkAlgo đào tạo Toán tư duy và Lập trình thi đấu cho học sinh 10–16 tuổi, do cựu học sinh chuyên Tin, chuyên Toán dẫn dắt."}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","name":"ThinkAlgo","slogan":"Unlock your thinking. Shape the future.","url":"https://thinkcode.vn/","logo":"https://thinkcode.vn/assets/logo.png","description":"ThinkAlgo teaches Math Thinking and Competitive Programming to students aged 10–16, led by alumni of specialized Informatics and Math high schools."}]}</script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -66,27 +70,29 @@
 
   <header class="site-nav">
     <div class="container nav-row">
-      <a href="#hero" class="brand" aria-label="ThinkAlgo, về đầu trang">
+      <a href="#hero" class="brand" aria-label="ThinkAlgo, back to top">
         <img src="assets/logo-horizontal.png" alt="ThinkAlgo" width="182" height="35">
       </a>
       <div class="nav-right">
-        <nav aria-label="Điều hướng chính" class="nav-links">
-          <a href="#journeys" data-nav>Chương trình</a>
-          <a href="#teachers" data-nav>Giảng viên</a>
-          <a href="#parents" data-nav>Phụ huynh</a>
+        <nav aria-label="Main navigation" class="nav-links">
+          <a href="#journeys" data-nav>Programs</a>
+          <a href="#teachers" data-nav>Teachers</a>
+          <a href="#parents" data-nav>Parents</a>
         </nav>
+        <a class="lang-link" href="vi/" hreflang="vi" lang="vi" aria-label="Tiếng Việt">VI</a>
         <a class="btn btn-outline btn-sm md-inline" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" data-zalo="chat"><svg class="ic" width="20" height="20"><use href="#i-chat"/></svg>Chat Zalo</a>
-        <a class="btn btn-sm md-inline" href="#enroll-form">Đăng ký học thử</a>
-        <button type="button" class="btn btn-outline btn-square menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Mở menu">
+        <a class="btn btn-sm md-inline" href="#enroll-form">Book a free trial</a>
+        <button type="button" class="btn btn-outline btn-square menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu">
           <svg class="ic" width="24" height="24"><use href="#i-menu"/></svg>
         </button>
       </div>
     </div>
     <div id="mobile-menu" class="mobile-menu" hidden>
       <ul>
-        <li><a href="#journeys">Chương trình</a></li>
-        <li><a href="#teachers">Giảng viên</a></li>
-        <li><a href="#parents">Phụ huynh</a></li>
+        <li><a href="#journeys">Programs</a></li>
+        <li><a href="#teachers">Teachers</a></li>
+        <li><a href="#parents">Parents</a></li>
+        <li><a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
       </ul>
       <a class="btn btn-outline w-full" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" data-zalo="chat"><svg class="ic" width="20" height="20"><use href="#i-chat"/></svg>Chat Zalo</a>
     </div>
@@ -97,29 +103,29 @@
     <section id="hero" aria-labelledby="hero-title">
       <div class="beat"><div class="beat-inner">
         <div class="frame">
-          <p class="label">Dành cho học sinh 10–16 tuổi</p>
-          <h1 id="hero-title" class="h-hero">Toán tư duy &amp; <span class="gold-text">Lập trình thi đấu</span></h1>
-          <p class="t-lead">Học trực tiếp cùng các anh chị cựu học sinh chuyên Tin, chuyên Toán. Dạy cách nghĩ, không chỉ học thuộc công thức.</p>
+          <p class="label">For students aged 10–16</p>
+          <h1 id="hero-title" class="h-hero">Math Thinking &amp; <span class="gold-text">Competitive Programming</span></h1>
+          <p class="t-lead">Learn directly from alumni of specialized Informatics and Math high schools. We teach how to think, not just formulas to memorize.</p>
           <ul class="grid gap-2 md-cols-3">
             <li class="tile accent row hero-hl">
               <span class="badge"><svg class="ic" width="22" height="22"><use href="#i-note"/></svg></span>
-              <div class="min-w-0"><h2 class="t-title">Thi đầu vào</h2><p class="c-hide md-block sub">Biết đúng trình độ trước khi vào lớp.</p></div>
+              <div class="min-w-0"><h2 class="t-title">Placement test</h2><p class="c-hide md-block sub">Know your exact level before class starts.</p></div>
             </li>
             <li class="tile accent row hero-hl">
               <span class="badge"><svg class="ic" width="22" height="22"><use href="#i-gift"/></svg></span>
-              <div class="min-w-0"><h2 class="t-title">Học thử 1 buổi miễn phí</h2><p class="c-hide md-block sub">Trải nghiệm thật rồi mới quyết định.</p></div>
+              <div class="min-w-0"><h2 class="t-title">One free trial class</h2><p class="c-hide md-block sub">Try a real class before you decide.</p></div>
             </li>
             <li class="tile accent row hero-hl">
               <span class="badge"><svg class="ic" width="22" height="22"><use href="#i-video"/></svg></span>
-              <div class="min-w-0"><h2 class="t-title">Nhận xét + ghi hình mỗi buổi</h2><p class="c-hide md-block sub">Phụ huynh dễ theo dõi tiến bộ của con.</p></div>
+              <div class="min-w-0"><h2 class="t-title">Feedback + video every class</h2><p class="c-hide md-block sub">Parents can follow their child’s progress with ease.</p></div>
             </li>
           </ul>
           <div class="cta-row md-flex">
-            <a class="btn" href="#enroll-form">Đăng ký học thử</a>
+            <a class="btn" href="#enroll-form">Book a free trial</a>
             <a class="btn btn-outline" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" data-zalo="chat"><svg class="ic" width="20" height="20"><use href="#i-chat"/></svg>Chat Zalo</a>
           </div>
         </div>
-        <a href="#journeys" class="scroll-hint c-hide">Xem chi tiết<svg class="ic" width="18" height="18"><use href="#i-arrow-down"/></svg></a>
+        <a href="#journeys" class="scroll-hint c-hide">See details<svg class="ic" width="18" height="18"><use href="#i-arrow-down"/></svg></a>
       </div></div>
     </section>
 
@@ -127,41 +133,41 @@
     <section id="journeys" aria-labelledby="journeys-title">
       <div class="beat"><div class="beat-inner">
         <div class="frame">
-          <p class="label">Hai nhánh · Chương trình</p>
-          <h2 id="journeys-title" class="h-beat">Chọn hành trình của bạn</h2>
-          <div role="tablist" aria-label="Chọn chương trình" class="tabs md-hidden" data-tabs="journey">
-            <button type="button" role="tab" class="tab" aria-selected="true" data-tab="code"><svg class="ic" width="18" height="18"><use href="#i-code"/></svg>Lập trình</button>
-            <button type="button" role="tab" class="tab" aria-selected="false" data-tab="math"><svg class="ic" width="18" height="18"><use href="#i-sigma"/></svg>Toán tư duy</button>
+          <p class="label">Two tracks · Programs</p>
+          <h2 id="journeys-title" class="h-beat">Choose your path</h2>
+          <div role="tablist" aria-label="Choose a program" class="tabs md-hidden" data-tabs="journey">
+            <button type="button" role="tab" class="tab" aria-selected="true" data-tab="code"><svg class="ic" width="18" height="18"><use href="#i-code"/></svg>Programming</button>
+            <button type="button" role="tab" class="tab" aria-selected="false" data-tab="math"><svg class="ic" width="18" height="18"><use href="#i-sigma"/></svg>Math Thinking</button>
           </div>
           <div class="grid gap-4 md-cols-2 md-gap-6">
             <article class="tile journey" data-panel="journey:code">
               <div class="row gap-3">
                 <span class="badge badge-lg c-hide"><svg class="ic" width="26" height="26"><use href="#i-code"/></svg></span>
-                <div><h3 class="t-xl">Lập trình thi đấu</h3><p class="c-hide mono-note">Dành cho học sinh 10–16 tuổi</p></div>
+                <div><h3 class="t-xl">Competitive Programming</h3><p class="c-hide mono-note">For students aged 10–16</p></div>
               </div>
-              <p class="c-hide strong">Biến ý tưởng thành chương trình chạy đúng, chạy nhanh.</p>
+              <p class="c-hide strong">Turn ideas into programs that run correctly and fast.</p>
               <ul class="checks">
-                <li><svg class="ic gold" width="20" height="20"><use href="#i-check"/></svg>Cách nghĩ thuật toán</li>
-                <li><svg class="ic gold" width="20" height="20"><use href="#i-check"/></svg>Viết code để giải bài thi đấu</li>
-                <li><svg class="ic gold" width="20" height="20"><use href="#i-check"/></svg>Luyện đề cùng cựu học sinh chuyên Tin</li>
+                <li><svg class="ic gold" width="20" height="20"><use href="#i-check"/></svg>Algorithmic thinking</li>
+                <li><svg class="ic gold" width="20" height="20"><use href="#i-check"/></svg>Writing code to solve contest problems</li>
+                <li><svg class="ic gold" width="20" height="20"><use href="#i-check"/></svg>Practice problem sets with Informatics alumni</li>
               </ul>
-              <p class="goal"><span class="label">Mục tiêu</span>Tự tin bước vào các kỳ thi tin học.</p>
+              <p class="goal"><span class="label">Goal</span>Walk into informatics competitions with confidence.</p>
             </article>
             <article class="tile journey is-off" data-panel="journey:math">
               <div class="row gap-3">
                 <span class="badge badge-lg c-hide"><svg class="ic" width="26" height="26"><use href="#i-sigma"/></svg></span>
-                <div><h3 class="t-xl">Toán tư duy</h3><p class="c-hide mono-note">Dành cho học sinh 10–16 tuổi</p></div>
+                <div><h3 class="t-xl">Math Thinking</h3><p class="c-hide mono-note">For students aged 10–16</p></div>
               </div>
-              <p class="c-hide strong">Rèn cách suy luận để giải những bài toán lạ.</p>
+              <p class="c-hide strong">Build the reasoning to solve problems you have never seen.</p>
               <ul class="checks">
-                <li><svg class="ic gold" width="20" height="20"><use href="#i-check"/></svg>Suy luận và tìm quy luật</li>
-                <li><svg class="ic gold" width="20" height="20"><use href="#i-check"/></svg>Bài toán đố, logic, tổ hợp</li>
-                <li><svg class="ic gold" width="20" height="20"><use href="#i-check"/></svg>Luyện đề cùng cựu học sinh chuyên Toán</li>
+                <li><svg class="ic gold" width="20" height="20"><use href="#i-check"/></svg>Reasoning and finding patterns</li>
+                <li><svg class="ic gold" width="20" height="20"><use href="#i-check"/></svg>Word problems, logic, combinatorics</li>
+                <li><svg class="ic gold" width="20" height="20"><use href="#i-check"/></svg>Practice problem sets with Math alumni</li>
               </ul>
-              <p class="goal"><span class="label">Mục tiêu</span>Tự tin trước mọi bài toán mới.</p>
+              <p class="goal"><span class="label">Goal</span>Face any new problem with confidence.</p>
             </article>
           </div>
-          <div><a class="link" href="#roadmap">Xem lộ trình<svg class="ic" width="18" height="18"><use href="#i-arrow-right"/></svg></a></div>
+          <div><a class="link" href="#roadmap">See the roadmap<svg class="ic" width="18" height="18"><use href="#i-arrow-right"/></svg></a></div>
         </div>
       </div></div>
     </section>
@@ -170,29 +176,29 @@
     <section id="lesson" aria-labelledby="lesson-title">
       <div class="beat"><div class="beat-inner">
         <div class="frame">
-          <p class="label">Cách học</p>
-          <h2 id="lesson-title" class="h-beat">Một buổi học trông như thế nào?</h2>
+          <p class="label">How we teach</p>
+          <h2 id="lesson-title" class="h-beat">What does a class look like?</h2>
           <ol class="grid cols-2 gap-2 md-cols-4">
             <li class="tile">
-              <div class="row gap-2 c-hide"><span class="badge"><svg class="ic" width="22" height="22"><use href="#i-puzzle"/></svg></span><span class="step-no">Bước 01</span></div>
-              <h3 class="t-title mt-2">Thử thách</h3><p class="c-hide md-block sub">Mở đầu bằng một bài toán thú vị.</p>
+              <div class="row gap-2 c-hide"><span class="badge"><svg class="ic" width="22" height="22"><use href="#i-puzzle"/></svg></span><span class="step-no">Step 01</span></div>
+              <h3 class="t-title mt-2">Challenge</h3><p class="c-hide md-block sub">We open with an interesting problem.</p>
             </li>
             <li class="tile">
-              <div class="row gap-2 c-hide"><span class="badge"><svg class="ic" width="22" height="22"><use href="#i-bulb"/></svg></span><span class="step-no">Bước 02</span></div>
-              <h3 class="t-title mt-2">Gợi mở</h3><p class="c-hide md-block sub">Thầy cô gợi ý đúng chỗ, không giải hộ.</p>
+              <div class="row gap-2 c-hide"><span class="badge"><svg class="ic" width="22" height="22"><use href="#i-bulb"/></svg></span><span class="step-no">Step 02</span></div>
+              <h3 class="t-title mt-2">Hints</h3><p class="c-hide md-block sub">Teachers nudge at the right moment, without giving the answer away.</p>
             </li>
             <li class="tile">
-              <div class="row gap-2 c-hide"><span class="badge"><svg class="ic" width="22" height="22"><use href="#i-rocket"/></svg></span><span class="step-no">Bước 03</span></div>
-              <h3 class="t-title mt-2">Tự giải</h3><p class="c-hide md-block sub">Bạn tự thử, tự sai, tự sửa.</p>
+              <div class="row gap-2 c-hide"><span class="badge"><svg class="ic" width="22" height="22"><use href="#i-rocket"/></svg></span><span class="step-no">Step 03</span></div>
+              <h3 class="t-title mt-2">Solve it yourself</h3><p class="c-hide md-block sub">You try, make mistakes, and fix them yourself.</p>
             </li>
             <li class="tile">
-              <div class="row gap-2 c-hide"><span class="badge"><svg class="ic" width="22" height="22"><use href="#i-chat"/></svg></span><span class="step-no">Bước 04</span></div>
-              <h3 class="t-title mt-2">Chữa bài</h3><p class="c-hide md-block sub">Cả lớp cùng xem cách làm hay nhất.</p>
+              <div class="row gap-2 c-hide"><span class="badge"><svg class="ic" width="22" height="22"><use href="#i-chat"/></svg></span><span class="step-no">Step 04</span></div>
+              <h3 class="t-title mt-2">Review</h3><p class="c-hide md-block sub">The whole class walks through the best solution.</p>
             </li>
           </ol>
           <ul class="grid gap-2 md-cols-2">
-            <li class="perk"><svg class="ic gold" width="22" height="22"><use href="#i-note"/></svg>Mỗi buổi đều có nhận xét riêng cho từng bạn</li>
-            <li class="perk"><svg class="ic gold" width="22" height="22"><use href="#i-video"/></svg>Mỗi buổi được ghi hình để xem lại bất cứ lúc nào</li>
+            <li class="perk"><svg class="ic gold" width="22" height="22"><use href="#i-note"/></svg>Every class ends with personal feedback for each student</li>
+            <li class="perk"><svg class="ic gold" width="22" height="22"><use href="#i-video"/></svg>Every class is recorded so you can rewatch it anytime</li>
           </ul>
         </div>
       </div></div>
@@ -202,9 +208,9 @@
     <section id="roadmap" aria-labelledby="roadmap-title">
       <div class="beat"><div class="beat-inner">
         <div class="frame">
-          <p class="label">Lộ trình</p>
-          <h2 id="roadmap-title" class="h-beat">Lộ trình rõ ràng, lên cấp từng bước</h2>
-          <p class="tile note">Lộ trình và giáo án mẫu sẽ sớm được cập nhật. Muốn xem ngay, bạn nhắn ThinkAlgo qua Zalo.</p>
+          <p class="label">Roadmap</p>
+          <h2 id="roadmap-title" class="h-beat">A clear roadmap, one level at a time</h2>
+          <p class="tile note">The roadmap and sample lesson plans are coming soon. To see them now, message ThinkAlgo on Zalo.</p>
         </div>
       </div></div>
     </section>
@@ -213,10 +219,10 @@
     <section id="teachers" aria-labelledby="teachers-title">
       <div class="beat"><div class="beat-inner">
         <div class="frame">
-          <p class="label">Giảng viên</p>
-          <h2 id="teachers-title" class="h-beat">Học cùng các anh chị đã từng thi đấu</h2>
-          <p class="t-lead c-hide">Giảng viên là cựu học sinh chuyên Tin, chuyên Toán, có nhiều kinh nghiệm thi đấu.</p>
-          <p class="tile note">Thông tin từng giảng viên sẽ sớm được cập nhật. Muốn biết thêm, bạn hỏi ThinkAlgo qua Zalo.</p>
+          <p class="label">Teachers</p>
+          <h2 id="teachers-title" class="h-beat">Learn from people who have competed</h2>
+          <p class="t-lead c-hide">Our teachers are alumni of specialized Informatics and Math high schools, with plenty of competition experience.</p>
+          <p class="tile note">Teacher profiles are coming soon. To learn more, ask ThinkAlgo on Zalo.</p>
         </div>
       </div></div>
     </section>
@@ -226,12 +232,12 @@
       <!-- Mobile beat 1: the 3 steps (desktop shows them next to the form) -->
       <div class="beat md-hidden"><div class="beat-inner">
         <div class="frame">
-          <p class="label">Vào lớp</p>
-          <h2 id="enroll-title" class="h-beat">Vào lớp chỉ với 3 bước</h2>
+          <p class="label">Join a class</p>
+          <h2 id="enroll-title" class="h-beat">Join a class in 3 steps</h2>
           <ol class="grid gap-2 steps">
-            <li class="tile row gap-3"><span class="num">01</span><div class="min-w-0"><h3 class="t-title">Thi đầu vào</h3><p class="sub">Một bài thi nhỏ để biết trình độ của bạn.</p></div></li>
-            <li class="tile row gap-3"><span class="num">02</span><div class="min-w-0"><h3 class="t-title">Học thử miễn phí</h3><p class="sub">Học thử 1 buổi, hoàn toàn miễn phí.</p></div></li>
-            <li class="tile row gap-3"><span class="num">03</span><div class="min-w-0"><h3 class="t-title">Học chính thức</h3><p class="sub">Vào lớp phù hợp và bắt đầu lên cấp.</p></div></li>
+            <li class="tile row gap-3"><span class="num">01</span><div class="min-w-0"><h3 class="t-title">Placement test</h3><p class="sub">A short test to find your level.</p></div></li>
+            <li class="tile row gap-3"><span class="num">02</span><div class="min-w-0"><h3 class="t-title">Free trial class</h3><p class="sub">Try one class, completely free.</p></div></li>
+            <li class="tile row gap-3"><span class="num">03</span><div class="min-w-0"><h3 class="t-title">Enroll</h3><p class="sub">Join the right class and start leveling up.</p></div></li>
           </ol>
         </div>
       </div></div>
@@ -239,36 +245,36 @@
       <div class="beat" id="enroll-form"><div class="beat-inner">
         <div class="frame enroll-frame">
           <div class="enroll-side md-flex">
-            <p class="label">Vào lớp</p>
-            <p class="h-beat" aria-hidden="true">Vào lớp chỉ với 3 bước</p>
+            <p class="label">Join a class</p>
+            <p class="h-beat" aria-hidden="true">Join a class in 3 steps</p>
             <ol class="grid gap-2 md-gap-3 steps">
-              <li class="tile row gap-3"><span class="num">01</span><div class="min-w-0"><h3 class="t-title">Thi đầu vào</h3><p class="sub">Một bài thi nhỏ để biết trình độ của bạn.</p></div></li>
-              <li class="tile row gap-3"><span class="num">02</span><div class="min-w-0"><h3 class="t-title">Học thử miễn phí</h3><p class="sub">Học thử 1 buổi, hoàn toàn miễn phí.</p></div></li>
-              <li class="tile row gap-3"><span class="num">03</span><div class="min-w-0"><h3 class="t-title">Học chính thức</h3><p class="sub">Vào lớp phù hợp và bắt đầu lên cấp.</p></div></li>
+              <li class="tile row gap-3"><span class="num">01</span><div class="min-w-0"><h3 class="t-title">Placement test</h3><p class="sub">A short test to find your level.</p></div></li>
+              <li class="tile row gap-3"><span class="num">02</span><div class="min-w-0"><h3 class="t-title">Free trial class</h3><p class="sub">Try one class, completely free.</p></div></li>
+              <li class="tile row gap-3"><span class="num">03</span><div class="min-w-0"><h3 class="t-title">Enroll</h3><p class="sub">Join the right class and start leveling up.</p></div></li>
             </ol>
           </div>
 
           <div class="form-card">
-            <h3 class="form-title">Đăng ký học thử</h3>
-            <p role="status" class="success" id="form-success" hidden><svg class="ic ok" width="28" height="28"><use href="#i-check"/></svg>Đã nhận. ThinkAlgo sẽ nhắn Zalo cho bạn sớm.</p>
+            <h3 class="form-title">Book a free trial</h3>
+            <p role="status" class="success" id="form-success" hidden><svg class="ic ok" width="28" height="28"><use href="#i-check"/></svg>Got it. ThinkAlgo will message you on Zalo soon.</p>
             <form id="trial-form" class="grid gap-3 c-gap" novalidate>
-              <label class="field">Tên
-                <input name="name" type="text" autocomplete="name" required maxlength="60" placeholder="Tên phụ huynh hoặc học sinh" class="c-field">
-                <span id="err-name" role="alert" class="err" hidden>Bạn nhập giúp tên nhé.</span>
+              <label class="field">Name
+                <input name="name" type="text" autocomplete="name" required maxlength="60" placeholder="Parent or student name" class="c-field">
+                <span id="err-name" role="alert" class="err" hidden>Please enter a name.</span>
               </label>
-              <label class="field">SĐT Zalo
+              <label class="field">Zalo phone number
                 <input name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="09xx xxx xxx" class="c-field">
-                <span id="err-phone" role="alert" class="err" hidden>Số điện thoại chưa đúng, bạn kiểm tra lại giúp nhé.</span>
+                <span id="err-phone" role="alert" class="err" hidden>That phone number doesn’t look right. Please use a Vietnamese number, e.g. 09xx xxx xxx.</span>
               </label>
               <!-- honeypot -->
               <div aria-hidden="true" class="hp"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-              <button type="submit" class="btn w-full" id="submit-btn"><span>Đăng ký học thử</span></button>
-              <p role="alert" class="send-err" id="err-send" hidden>Chưa gửi được. Thông tin của bạn vẫn còn đây, bạn thử lại hoặc nhắn Zalo trực tiếp nhé.</p>
-              <p class="privacy">Thông tin chỉ dùng để nhắn Zalo tư vấn học thử.</p>
+              <button type="submit" class="btn w-full" id="submit-btn" data-label-sending="Sending..."><span>Book a free trial</span></button>
+              <p role="alert" class="send-err" id="err-send" hidden>We couldn’t send that. Your details are still here: try again, or message us on Zalo directly.</p>
+              <p class="privacy">We only use this to contact you on Zalo about the trial class.</p>
             </form>
             <div class="form-alt">
-              <span class="mono-note">hoặc</span>
-              <a class="link" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" data-zalo="chat">Nhắn Zalo ngay<svg class="ic" width="18" height="18"><use href="#i-arrow-right"/></svg></a>
+              <span class="mono-note">or</span>
+              <a class="link" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" data-zalo="chat">Message us on Zalo<svg class="ic" width="18" height="18"><use href="#i-arrow-right"/></svg></a>
             </div>
           </div>
         </div>
@@ -279,19 +285,19 @@
     <section id="parents" aria-labelledby="parents-title">
       <div class="beat"><div class="beat-inner">
         <div class="frame">
-          <p class="label">Phụ huynh</p>
-          <h2 id="parents-title" class="h-beat">Dành cho phụ huynh</h2>
+          <p class="label">Parents</p>
+          <h2 id="parents-title" class="h-beat">For parents</h2>
           <ul class="grid cols-2 gap-2 md-cols-4">
-            <li class="tile col gap-1"><span class="badge"><svg class="ic" width="22" height="22"><use href="#i-trophy"/></svg></span><h3 class="t-card">Con sẽ đạt được gì</h3><p class="c-hide md-block sub">Biết cách nghĩ, tự tin trước bài lạ và có nền tảng cho các kỳ thi tin học, toán.</p></li>
-            <li class="tile col gap-1"><span class="badge"><svg class="ic" width="22" height="22"><use href="#i-users"/></svg></span><h3 class="t-card">Học cùng người đã từng thi đấu</h3><p class="c-hide md-block sub">Giảng viên là cựu học sinh chuyên Tin, chuyên Toán với nhiều kinh nghiệm thi đấu.</p></li>
-            <li class="tile col gap-1"><span class="badge"><svg class="ic" width="22" height="22"><use href="#i-note"/></svg></span><h3 class="t-card">Nhận xét sau mỗi buổi</h3><p class="c-hide md-block sub">Phụ huynh nắm được con học gì, tiến bộ ở đâu.</p></li>
-            <li class="tile col gap-1"><span class="badge"><svg class="ic" width="22" height="22"><use href="#i-video"/></svg></span><h3 class="t-card">Video ghi hình mỗi buổi</h3><p class="c-hide md-block sub">Con và phụ huynh xem lại bất cứ lúc nào để theo dõi.</p></li>
+            <li class="tile col gap-1"><span class="badge"><svg class="ic" width="22" height="22"><use href="#i-trophy"/></svg></span><h3 class="t-card">What your child will gain</h3><p class="c-hide md-block sub">Knowing how to think, confidence with unfamiliar problems, and a foundation for informatics and math competitions.</p></li>
+            <li class="tile col gap-1"><span class="badge"><svg class="ic" width="22" height="22"><use href="#i-users"/></svg></span><h3 class="t-card">Taught by former competitors</h3><p class="c-hide md-block sub">Our teachers are alumni of specialized Informatics and Math high schools with plenty of competition experience.</p></li>
+            <li class="tile col gap-1"><span class="badge"><svg class="ic" width="22" height="22"><use href="#i-note"/></svg></span><h3 class="t-card">Feedback after every class</h3><p class="c-hide md-block sub">You know what your child learned and where they improved.</p></li>
+            <li class="tile col gap-1"><span class="badge"><svg class="ic" width="22" height="22"><use href="#i-video"/></svg></span><h3 class="t-card">A video of every class</h3><p class="c-hide md-block sub">Students and parents can rewatch anytime to keep track.</p></li>
           </ul>
           <div class="md-block">
             <div class="group-card">
               <span class="badge badge-lg"><svg class="ic" width="26" height="26"><use href="#i-users"/></svg></span>
-              <div class="grow"><h3 class="t-xl">Nhóm Zalo phụ huynh</h3><p class="c-hide sub">Vào nhóm để xem phụ huynh khác trao đổi và hỏi trực tiếp trung tâm.</p></div>
-              <a class="btn btn-outline" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" data-zalo="group">Vào nhóm phụ huynh</a>
+              <div class="grow"><h3 class="t-xl">Parents’ Zalo group</h3><p class="c-hide sub">Join to see what other parents discuss and to ask the center directly.</p></div>
+              <a class="btn btn-outline" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" data-zalo="group">Join the parents’ group</a>
             </div>
           </div>
         </div>
@@ -299,20 +305,20 @@
 
       <div class="beat md-hidden"><div class="beat-inner">
         <div class="frame">
-          <p class="label">Phụ huynh</p>
+          <p class="label">Parents</p>
           <div class="group-card">
             <span class="badge badge-lg"><svg class="ic" width="26" height="26"><use href="#i-users"/></svg></span>
-            <div class="grow"><h3 class="t-xl">Nhóm Zalo phụ huynh</h3><p class="c-hide sub">Vào nhóm để xem phụ huynh khác trao đổi và hỏi trực tiếp trung tâm.</p></div>
-            <a class="btn btn-outline" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" data-zalo="group">Vào nhóm phụ huynh</a>
+            <div class="grow"><h3 class="t-xl">Parents’ Zalo group</h3><p class="c-hide sub">Join to see what other parents discuss and to ask the center directly.</p></div>
+            <a class="btn btn-outline" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" data-zalo="group">Join the parents’ group</a>
           </div>
         </div>
       </div></div>
 
       <div class="beat"><div class="beat-inner">
         <div class="frame">
-          <p class="label">Phụ huynh · Hỏi đáp</p>
-          <h3 class="h-beat">Câu hỏi thường gặp</h3>
-          <p class="tile note">Câu hỏi thường gặp sẽ sớm được cập nhật. Phụ huynh có thể hỏi trực tiếp qua Zalo.</p>
+          <p class="label">Parents · FAQ</p>
+          <h3 class="h-beat">Frequently asked questions</h3>
+          <p class="tile note">FAQs are coming soon. In the meantime, parents can ask us directly on Zalo.</p>
         </div>
       </div></div>
     </section>
@@ -321,11 +327,11 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <img src="assets/logo.png" alt="ThinkAlgo" width="150" height="84" class="footer-logo">
-      <p class="slogan">Khai phóng tư duy; Định hình thời đại.</p>
+      <p class="slogan">Unlock your thinking. Shape the future.</p>
       <p class="mono-note">From Math Thinking to Code</p>
       <a class="btn btn-outline" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" data-zalo="chat"><svg class="ic" width="20" height="20"><use href="#i-chat"/></svg>Chat Zalo</a>
-      <p class="sub">Hình thức học: sẽ cập nhật</p>
-      <p class="sub">Thông tin bạn để lại chỉ dùng để nhắn Zalo tư vấn học thử.</p>
+      <p class="sub">Class format: coming soon</p>
+      <p class="sub">The details you leave are only used to contact you on Zalo about the trial class.</p>
       <p class="mono-note">thinkcode.vn · oj.thinkcode.vn</p>
     </div>
   </footer>
@@ -333,7 +339,7 @@
   <!-- Mobile bottom bar -->
   <div class="bottom-bar">
     <a class="btn btn-outline" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" data-zalo="chat"><svg class="ic" width="20" height="20"><use href="#i-chat"/></svg>Chat Zalo</a>
-    <a class="btn" href="#enroll-form">Học thử</a>
+    <a class="btn" href="#enroll-form">Free trial</a>
   </div>
 
   <!-- Desktop floating Zalo button -->
