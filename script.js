@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const setMenu = (open) => {
     menu.hidden = !open;
     menuBtn.setAttribute("aria-expanded", String(open));
-    menuBtn.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
+    menuBtn.setAttribute("aria-label", open ? menuBtn.dataset.labelClose : menuBtn.dataset.labelOpen);
     menuBtn.querySelector("use").setAttribute("href", open ? "#i-close" : "#i-menu");
   };
   menuBtn.addEventListener("click", () => setMenu(menu.hidden));
@@ -61,6 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const success = document.getElementById("form-success");
   const btn = document.getElementById("submit-btn");
   const btnLabel = btn.querySelector("span");
+  const btnIdle = btnLabel.textContent; // UI strings come from the page, so /vi/ and / share this file
   const errSend = document.getElementById("err-send");
 
   const showFieldError = (field, show) => {
@@ -86,7 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!CONFIG.registrationWebhookUrl) { errSend.hidden = false; return; }
 
     btn.disabled = true;
-    btnLabel.textContent = "Đang gửi...";
+    btnLabel.textContent = btn.dataset.labelSending;
     try {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 8000);
@@ -102,7 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
       errSend.hidden = false;
     } finally {
       btn.disabled = false;
-      btnLabel.textContent = "Đăng ký học thử";
+      btnLabel.textContent = btnIdle;
     }
   });
 

@@ -2,7 +2,8 @@
 
 Trang landing tĩnh, host thẳng trên GitHub Pages — không cần build.
 
-- `index.html` — nội dung trang
+- `index.html` — nội dung trang (tiếng Anh, mặc định)
+- `vi/index.html` — bản tiếng Việt; sửa nội dung thì sửa cả hai bản. Chữ do `script.js` đổi (menu, nút gửi) lấy từ thuộc tính `data-label-*` trong HTML
 - `styles.css` — toàn bộ style
 - `script.js` — menu, tab, form đăng ký + **`CONFIG`** ở đầu file (link Zalo, webhook nhận đăng ký)
 - `assets/` — logo gốc (bản đứng, bản ngang ghép từ file gốc, biểu tượng riêng); `favicon.png`, `og.png` — icon và ảnh chia sẻ
