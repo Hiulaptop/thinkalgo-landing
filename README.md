@@ -11,6 +11,8 @@ Trang landing tĩnh, host thẳng trên GitHub Pages — không cần build.
 
 Giao diện theo ThinkAlgo Brand Guideline v3.0 (tone sáng): Draft Paper, Think Ink, Algo Gold; Quicksand / Plus Jakarta Sans / JetBrains Mono.
 
+Để cập nhật riêng hai mục `ContentRenderer` và `QuestionRenderer` trên bản đã lọc, chạy `python publicize.py --renderers-only <landing-worktree>` từ thư mục `brandguide-capture/` của văn phòng IT. Lệnh này giữ nguyên các mục khác và không tạo lại CSS hay phông chữ. Quy trình chụp mới bằng `build.py` cũng bổ sung hai mục này.
+
 ## Bật GitHub Pages
 
 Settings → Pages → Source: *Deploy from a branch* → Branch `main`, thư mục `/ (root)`.
