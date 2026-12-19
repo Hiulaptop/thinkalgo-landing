@@ -6,12 +6,20 @@ Trang landing tĩnh, host thẳng trên GitHub Pages — không cần build.
 - `vi/index.html` — bản tiếng Việt; sửa nội dung thì sửa cả hai bản. Chữ do `script.js` đổi (menu, nút gửi) lấy từ thuộc tính `data-label-*` trong HTML
 - `styles.css` — toàn bộ style
 - `script.js` — menu, tab, form đăng ký + **`CONFIG`** ở đầu file (link Zalo, webhook nhận đăng ký)
-- `brand-guideline/` (EN) và `vi/brand-guideline/` (VI) — bản chụp tĩnh trang brand guideline, đã lọc ghi chú nội bộ, không có `<script>`. CSS và font ở `assets/brand-guideline/`; license font (SIL OFL 1.1) ở `assets/brand-guideline/fonts/OFL-*.txt`. Không sửa tay. Muốn chụp lại (**chế độ full**, cho bản chụp mới): build rồi chụp trang nguồn, rồi **chạy một lệnh duy nhất `build.py`** (giữ `<main>`, bỏ `<script>`/`<template>`, gộp CSS; sau đó tự gọi `publicize.py` lọc ghi chú nội bộ, đường dẫn/tên miền nội bộ, tên mẫu, placeholder "chờ chủ dự án", làm id duy nhất, gộp mục chỉ có ở Admin, thêm dòng Fonts ở footer; rồi `fonts_license.py` sinh lại `OFL-*.txt` từ bảng name của từng WOFF2, cần `pip install fonttools brotli`, đừng cài vào repo). Chạy full chỉ trên HTML **chưa lọc**; mỗi luật phải khớp ít nhất một lần, rồi `publicize.py` tự kiểm kết quả (không còn mô tả rỗng, câu cụt, chữ giá/khách/spec/pha) và dừng nếu sai. Không chạy lần hai lên file đã lọc: sẽ dừng ở luật không còn khớp. **Chế độ `--final`** (`publicize.py --final <root>`) chỉ để vá một lần các trang đã lọc ở commit c1fe016; đừng dùng cho bản chụp mới hay trang đã vá. Sau khi chạy, grep lại `Approval`, `T-0`, `public/brand`, `thinkcode.vn`, `chờ`, `priced`, `Spec §`, `_purpose"></p>`. Các script nằm ngoài repo này, trong thư mục `brandguide-capture/` của văn phòng IT.
+- `brand-guideline/` (EN) và `vi/brand-guideline/` (VI) — hướng dẫn thương hiệu tĩnh, 65 mục và 30 mẫu mỗi ngôn ngữ. Hai trang dùng chung `assets/brand-guideline/brand.css`, chín tệp WOFF2 và ba giấy phép SIL OFL 1.1 tại `assets/brand-guideline/fonts/`. Mở trực tiếp từng `index.html` để xem ngoại tuyến. Các mẫu không chạy JavaScript hoặc gửi dữ liệu.
 - `assets/` — logo gốc (bản đứng, bản ngang ghép từ file gốc, biểu tượng riêng); `favicon.png`, `og.png` — icon và ảnh chia sẻ
 
-Giao diện theo ThinkAlgo Brand Guideline v3.0 (tone sáng): Draft Paper, Think Ink, Algo Gold; Quicksand / Plus Jakarta Sans / JetBrains Mono.
+Trang chủ dùng bảng sáng. Guideline theo chế độ sáng/tối của hệ thống, dùng UI kit 1.0.0 và kiểu LMS. Đối chiếu PDF gốc `thinkalgo-brand-guideline-1.pdf` (40 trang, SHA-256 `BE0E36CDC38248407B18434F032B75C3F2A0089FEBCEBCC24E7DB20494F00C5F`) theo số trang vì số phiên bản trên bìa, chân trang và metadata khác nhau. Dùng logo gốc trên trắng và nền phẳng khi thiếu ảnh gradient gốc.
 
-Để cập nhật riêng hai mục `ContentRenderer` và `QuestionRenderer` trên bản đã lọc, chạy `python publicize.py --renderers-only <landing-worktree>` từ thư mục `brandguide-capture/` của văn phòng IT. Lệnh này giữ nguyên các mục khác và không tạo lại CSS hay phông chữ. Quy trình chụp mới bằng `build.py` cũng bổ sung hai mục này.
+## Tái tạo guideline ngày 19/12/2026
+
+Không sửa tay hai HTML hoặc CSS sinh ra. Dùng `office/tools/brandguide-soft.py` từ kho văn phòng IT tại `f2757a6`, Python 3.12, thư viện chuẩn. Công cụ chuyển một lần từ bản chụp công khai đã lọc; giữ các ID lịch sử, kể cả ID bắt đầu bằng `neo-`.
+
+1. Chuẩn bị **bản nguồn Landing riêng tại `5b6cc2f`**, UI `748bc57` có `dist/` và `specimen/` đã dựng cho kit 1.0.0, LMS `6470ff4` và Nexus `4c970e4`. Giữ nguyên logo, font và giấy phép trong Landing nguồn.
+2. Chạy `python office/tools/brandguide-soft.py LANDING UI LMS NEXUS OUTPUT` từ kho văn phòng, thay bốn tên đầu bằng đường dẫn tới các bản nguồn và `OUTPUT` bằng thư mục trống bên ngoài chúng. Công cụ kiểm đầu vào, lớp CSS, tài nguyên, liên kết, nhãn, ID, nội dung công khai và sự tương ứng EN/VI trước khi ghi.
+3. Chạy lại với thư mục trống khác, so SHA-256. Chỉ chép `brand-guideline/index.html`, `vi/brand-guideline/index.html` và `assets/brand-guideline/brand.css` vào bản Landing cần cập nhật. Kiểm cả hai ngôn ngữ, điều hướng, focus, các trạng thái và bảng ở màn rộng/hẹp. Giữ nguyên phông và giấy phép.
+
+Không dùng đầu ra làm đầu vào lần nữa. Quy trình chụp đầy đủ cũ trong `brandguide-capture/` chỉ chạy `build.py` với HTML mới **chưa lọc**. `publicize.py --final` chỉ dành cho `c1fe016`; không chạy `--final` hoặc `--renderers-only` trên bản này. Hai mục ContentRenderer và QuestionRenderer đã có trong nguồn chuyển đổi.
 
 ## Bật GitHub Pages
 
