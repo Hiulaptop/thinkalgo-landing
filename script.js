@@ -14,6 +14,9 @@ document.addEventListener("DOMContentLoaded", () => {
     a.href = a.dataset.zalo === "group" ? CONFIG.zaloGroupUrl : CONFIG.zaloChatUrl;
   });
 
+  // ---- Language links keep the open section (both pages share section ids) ----
+  document.querySelectorAll("a[hreflang]").forEach((a) => a.addEventListener("click", () => { if (location.hash) a.hash = location.hash; }));
+
   // ---- Mobile menu ----
   const menuBtn = document.getElementById("menu-btn");
   const menu = document.getElementById("mobile-menu");

@@ -79,7 +79,11 @@
           <a href="#teachers" data-nav>Teachers</a>
           <a href="#parents" data-nav>Parents</a>
         </nav>
-        <a class="lang-link" href="vi/" hreflang="vi" lang="vi" aria-label="Tiếng Việt">VI</a>
+        <button type="button" class="lang-link" popovertarget="lang-menu" aria-label="Language, English">EN</button>
+        <div popover id="lang-menu" class="lang-menu">
+          <a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
+          <a href="./" lang="en" aria-current="page">English</a>
+        </div>
         <a class="btn btn-outline btn-sm md-inline" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" data-zalo="chat"><svg class="ic" width="20" height="20"><use href="#i-chat"/></svg>Chat Zalo</a>
         <a class="btn btn-sm md-inline" href="#enroll-form">Book a free trial</a>
         <button type="button" class="btn btn-outline btn-square menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu">
