@@ -422,6 +422,43 @@
   --verdict-skip-ink: #fafaf7;
 }
 
+
+.ta-sheet,
+.ta-notebook {
+  color-scheme: light;
+  --edu-canvas: #fafaf7;
+  --edu-surface: #ffffff;
+  --edu-ink: #040707;
+  --edu-text-muted: #5b6170;
+  --edu-surface-muted: var(--brand-night-50);
+  --edu-border: var(--brand-night-100);
+  --edu-border-control: #616b87;
+  --edu-shadow-color: rgb(27 33 51 / .10);
+  --edu-focus: #1b2133;
+  --edu-link: #8a5a00;
+  --edu-success: #dcfce7;
+  --edu-success-ink: #166534;
+  --edu-warning: #fef3c7;
+  --edu-warning-ink: #92400e;
+  --edu-danger: #fee2e2;
+  --edu-danger-ink: #991b1b;
+  --edu-info: #dbeafe;
+  --edu-info-ink: #1e40af;
+  --verdict-ac-bg: #187a42;
+  --verdict-wa-bg: #c93a3a;
+  --verdict-tle-bg: #2f62c9;
+  --verdict-mle-bg: #8a5a00;
+  --verdict-ole-bg: #8a5a00;
+  --verdict-re-bg: #7f1d1d;
+  --verdict-ce-bg: #1b2133;
+  --verdict-se-bg: #040707;
+  --verdict-se-ink: #e9aa21;
+  --verdict-queued-bg: #fef3c7;
+  --verdict-queued-ink: #78350f;
+  --verdict-skip-bg: #ededef;
+  --verdict-skip-ink: #374151;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --edu-hover-offset: 0px;
