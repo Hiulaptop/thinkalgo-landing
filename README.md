@@ -6,7 +6,7 @@ Trang landing tĩnh, host thẳng trên GitHub Pages — không cần build.
 - `vi/index.html` — bản tiếng Việt; sửa nội dung thì sửa cả hai bản. Chữ do `script.js` đổi (menu, nút gửi) lấy từ thuộc tính `data-label-*` trong HTML
 - `styles.css` — toàn bộ style
 - `script.js` — menu, tab, form đăng ký + **`CONFIG`** ở đầu file (link Zalo, webhook nhận đăng ký)
-- `brand-guideline/` (EN) và `vi/brand-guideline/` (VI) — hướng dẫn thương hiệu tĩnh, 76 mục và 41 mẫu mỗi ngôn ngữ. Hai trang dùng chung `assets/brand-guideline/brand.css`, chín tệp WOFF2 và ba giấy phép SIL OFL 1.1 tại `assets/brand-guideline/fonts/`. Mở trực tiếp từng `index.html` để xem ngoại tuyến. Các mẫu không chạy JavaScript hoặc gửi dữ liệu.
+- `brand-guideline/` (EN) và `vi/brand-guideline/` (VI) — hướng dẫn thương hiệu tĩnh, 78 mục và 43 mẫu mỗi ngôn ngữ. Hai trang dùng chung `assets/brand-guideline/brand.css`, chín tệp WOFF2 và ba giấy phép SIL OFL 1.1 tại `assets/brand-guideline/fonts/`. Mở trực tiếp từng `index.html` để xem ngoại tuyến. Các mẫu không chạy JavaScript hoặc gửi dữ liệu.
 - `assets/` — logo gốc (bản đứng, bản ngang ghép từ file gốc, biểu tượng riêng); `favicon.png`, `og.png` — icon và ảnh chia sẻ
 
 Trang chủ dùng bảng sáng. Guideline theo chế độ sáng/tối của hệ thống, dùng UI kit 1.1.0 và kiểu LMS. Đối chiếu PDF gốc `thinkalgo-brand-guideline-1.pdf` (40 trang, SHA-256 `BE0E36CDC38248407B18434F032B75C3F2A0089FEBCEBCC24E7DB20494F00C5F`) theo số trang vì số phiên bản trên bìa, chân trang và metadata khác nhau. Dùng logo gốc trên trắng và nền phẳng khi thiếu ảnh gradient gốc.
@@ -25,7 +25,9 @@ Bốn mục GamePath, CargoBoard, MultiPick và OrderPieces (T-137) được sin
 2. Chạy `python office/tools/brandguide-soft.py LANDING UI LMS NEXUS OUTPUT` từ kho văn phòng, thay bốn tên đầu bằng đường dẫn tới các bản nguồn và `OUTPUT` bằng thư mục trống bên ngoài chúng. Công cụ kiểm đầu vào, lớp CSS, tài nguyên, liên kết, nhãn, ID, nội dung công khai và sự tương ứng EN/VI trước khi ghi.
 3. Chạy lại với thư mục trống khác, so SHA-256. Chỉ chép `brand-guideline/index.html`, `vi/brand-guideline/index.html` và `assets/brand-guideline/brand.css` vào bản Landing cần cập nhật. Kiểm cả hai ngôn ngữ, điều hướng, focus, các trạng thái và bảng ở màn rộng/hẹp. Giữ nguyên phông và giấy phép.
 
-Không dùng đầu ra làm đầu vào lần nữa. Quy trình chụp đầy đủ cũ trong `brandguide-capture/` chỉ chạy `build.py` với HTML mới **chưa lọc**. `publicize.py --final` chỉ dành cho `c1fe016`; không chạy `--final` hoặc `--renderers-only` trên bản này. Hai mục ContentRenderer và QuestionRenderer đã có trong nguồn chuyển đổi.
+Sáu mục SubmitButton, ServerForm, NarrowFold, ClassVersionTransfer, TransferDetails và AssignmentDraftSync cùng phần sửa của chín mục cũ do `office/tools/brandguide-t138.py` thêm (mã nội dung Git `9ae27b6cb829076b79948d0cd4e1cae7f2a3fa5f`): `python office/tools/brandguide-t138.py LANDING OUTPUT`, với `LANDING` là bản Landing hiện tại chưa có sáu mục này. Mã QR trong mẫu chỉ chứa chữ, không phải mã thanh toán.
+
+Ngoài lệnh trên, không dùng đầu ra làm đầu vào lần nữa. Quy trình chụp đầy đủ cũ trong `brandguide-capture/` chỉ chạy `build.py` với HTML mới **chưa lọc**. `publicize.py --final` chỉ dành cho `c1fe016`; không chạy `--final` hoặc `--renderers-only` trên bản này. Hai mục ContentRenderer và QuestionRenderer đã có trong nguồn chuyển đổi.
 
 ## Bật GitHub Pages
 
