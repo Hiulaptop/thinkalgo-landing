@@ -85,7 +85,7 @@
           <a href="./" lang="en" aria-current="page">English</a>
         </div>
         <a class="btn btn-outline btn-sm md-inline" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" data-zalo="chat"><svg class="ic" width="20" height="20"><use href="#i-chat"/></svg>Chat Zalo</a>
-        <a class="btn btn-sm md-inline" href="#enroll-form">Book a free trial</a>
+        <a class="btn btn-outline btn-sm md-inline" href="#enroll-form">Book a free trial</a>
         <button type="button" class="btn btn-outline btn-square menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu">
           <svg class="ic" width="24" height="24"><use href="#i-menu"/></svg>
         </button>
@@ -125,7 +125,7 @@
             </li>
           </ul>
           <div class="cta-row md-flex">
-            <a class="btn" href="#enroll-form">Book a free trial</a>
+            <a class="btn ta-button ta-button--primary" href="#enroll-form">Book a free trial</a>
             <a class="btn btn-outline" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" data-zalo="chat"><svg class="ic" width="20" height="20"><use href="#i-chat"/></svg>Chat Zalo</a>
           </div>
         </div>
@@ -214,7 +214,7 @@
         <div class="frame">
           <p class="label">Roadmap</p>
           <h2 id="roadmap-title" class="h-beat">A clear roadmap, one level at a time</h2>
-          <p class="tile note">The roadmap and sample lesson plans are coming soon. To see them now, message ThinkAlgo on Zalo.</p>
+          <p class="tile note roadmap-note">The roadmap and sample lesson plans are coming soon. To see them now, message ThinkAlgo on Zalo.</p>
         </div>
       </div></div>
     </section>
@@ -238,7 +238,7 @@
         <div class="frame">
           <p class="label">Join a class</p>
           <h2 id="enroll-title" class="h-beat">Join a class in 3 steps</h2>
-          <ol class="grid gap-2 steps">
+          <ol class="grid gap-2 steps ta-trace">
             <li class="tile row gap-3"><span class="num">01</span><div class="min-w-0"><h3 class="t-title">Placement test</h3><p class="sub">A short test to find your level.</p></div></li>
             <li class="tile row gap-3"><span class="num">02</span><div class="min-w-0"><h3 class="t-title">Free trial class</h3><p class="sub">Try one class, completely free.</p></div></li>
             <li class="tile row gap-3"><span class="num">03</span><div class="min-w-0"><h3 class="t-title">Enroll</h3><p class="sub">Join the right class and start leveling up.</p></div></li>
@@ -251,7 +251,7 @@
           <div class="enroll-side md-flex">
             <p class="label">Join a class</p>
             <p class="h-beat" aria-hidden="true">Join a class in 3 steps</p>
-            <ol class="grid gap-2 md-gap-3 steps">
+            <ol class="grid gap-2 md-gap-3 steps ta-trace">
               <li class="tile row gap-3"><span class="num">01</span><div class="min-w-0"><h3 class="t-title">Placement test</h3><p class="sub">A short test to find your level.</p></div></li>
               <li class="tile row gap-3"><span class="num">02</span><div class="min-w-0"><h3 class="t-title">Free trial class</h3><p class="sub">Try one class, completely free.</p></div></li>
               <li class="tile row gap-3"><span class="num">03</span><div class="min-w-0"><h3 class="t-title">Enroll</h3><p class="sub">Join the right class and start leveling up.</p></div></li>
@@ -261,18 +261,18 @@
           <div class="form-card">
             <h3 class="form-title">Book a free trial</h3>
             <p role="status" class="success" id="form-success" hidden><svg class="ic ok" width="28" height="28"><use href="#i-check"/></svg>Got it. ThinkAlgo will message you on Zalo soon.</p>
-            <form id="trial-form" class="grid gap-3 c-gap" novalidate>
-              <label class="field">Name
-                <input name="name" type="text" autocomplete="name" required maxlength="60" placeholder="Parent or student name" class="c-field">
-                <span id="err-name" role="alert" class="err" hidden>Please enter a name.</span>
+            <form id="trial-form" class="ta-form grid gap-3 c-gap" novalidate>
+              <label class="ta-field-group"><span class="ta-label">Name</span>
+                <input name="name" type="text" autocomplete="name" required maxlength="60" placeholder="Parent or student name" class="ta-field c-field">
+                <span id="err-name" role="alert" class="ta-field-group__error err" hidden>Please enter a name.</span>
               </label>
-              <label class="field">Zalo phone number
-                <input name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="09xx xxx xxx" class="c-field">
-                <span id="err-phone" role="alert" class="err" hidden>That phone number doesn’t look right. Please use a Vietnamese number, e.g. 09xx xxx xxx.</span>
+              <label class="ta-field-group"><span class="ta-label">Zalo phone number</span>
+                <input name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="09xx xxx xxx" class="ta-field c-field">
+                <span id="err-phone" role="alert" class="ta-field-group__error err" hidden>That phone number doesn’t look right. Please use a Vietnamese number, e.g. 09xx xxx xxx.</span>
               </label>
               <!-- honeypot -->
               <div aria-hidden="true" class="hp"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-              <button type="submit" class="btn w-full" id="submit-btn" data-label-sending="Sending..."><span>Book a free trial</span></button>
+              <button type="submit" class="btn ta-button ta-button--primary w-full" id="submit-btn" data-label-sending="Sending..."><span>Book a free trial</span></button>
               <p role="alert" class="send-err" id="err-send" hidden>We couldn’t send that. Your details are still here: try again, or message us on Zalo directly.</p>
               <p class="privacy">We only use this to contact you on Zalo about the trial class.</p>
             </form>
@@ -344,7 +344,7 @@
   <!-- Mobile bottom bar -->
   <div class="bottom-bar">
     <a class="btn btn-outline" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" data-zalo="chat"><svg class="ic" width="20" height="20"><use href="#i-chat"/></svg>Chat Zalo</a>
-    <a class="btn" href="#enroll-form">Free trial</a>
+    <a class="btn btn-outline" href="#enroll-form">Free trial</a>
   </div>
 
   <!-- Desktop floating Zalo button -->

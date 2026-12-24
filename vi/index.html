@@ -85,7 +85,7 @@
           <a href="../" hreflang="en" lang="en">English</a>
         </div>
         <a class="btn btn-outline btn-sm md-inline" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" data-zalo="chat"><svg class="ic" width="20" height="20"><use href="#i-chat"/></svg>Chat Zalo</a>
-        <a class="btn btn-sm md-inline" href="#enroll-form">Đăng ký học thử</a>
+        <a class="btn btn-outline btn-sm md-inline" href="#enroll-form">Đăng ký học thử</a>
         <button type="button" class="btn btn-outline btn-square menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Mở menu" data-label-open="Mở menu" data-label-close="Đóng menu">
           <svg class="ic" width="24" height="24"><use href="#i-menu"/></svg>
         </button>
@@ -125,7 +125,7 @@
             </li>
           </ul>
           <div class="cta-row md-flex">
-            <a class="btn" href="#enroll-form">Đăng ký học thử</a>
+            <a class="btn ta-button ta-button--primary" href="#enroll-form">Đăng ký học thử</a>
             <a class="btn btn-outline" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" data-zalo="chat"><svg class="ic" width="20" height="20"><use href="#i-chat"/></svg>Chat Zalo</a>
           </div>
         </div>
@@ -214,7 +214,7 @@
         <div class="frame">
           <p class="label">Lộ trình</p>
           <h2 id="roadmap-title" class="h-beat">Lộ trình rõ ràng, lên cấp từng bước</h2>
-          <p class="tile note">Lộ trình và giáo án mẫu sẽ sớm được cập nhật. Muốn xem ngay, bạn nhắn ThinkAlgo qua Zalo.</p>
+          <p class="tile note roadmap-note">Lộ trình và giáo án mẫu sẽ sớm được cập nhật. Muốn xem ngay, bạn nhắn ThinkAlgo qua Zalo.</p>
         </div>
       </div></div>
     </section>
@@ -238,7 +238,7 @@
         <div class="frame">
           <p class="label">Vào lớp</p>
           <h2 id="enroll-title" class="h-beat">Vào lớp chỉ với 3 bước</h2>
-          <ol class="grid gap-2 steps">
+          <ol class="grid gap-2 steps ta-trace">
             <li class="tile row gap-3"><span class="num">01</span><div class="min-w-0"><h3 class="t-title">Thi đầu vào</h3><p class="sub">Một bài thi nhỏ để biết trình độ của bạn.</p></div></li>
             <li class="tile row gap-3"><span class="num">02</span><div class="min-w-0"><h3 class="t-title">Học thử miễn phí</h3><p class="sub">Học thử 1 buổi, hoàn toàn miễn phí.</p></div></li>
             <li class="tile row gap-3"><span class="num">03</span><div class="min-w-0"><h3 class="t-title">Học chính thức</h3><p class="sub">Vào lớp phù hợp và bắt đầu lên cấp.</p></div></li>
@@ -251,7 +251,7 @@
           <div class="enroll-side md-flex">
             <p class="label">Vào lớp</p>
             <p class="h-beat" aria-hidden="true">Vào lớp chỉ với 3 bước</p>
-            <ol class="grid gap-2 md-gap-3 steps">
+            <ol class="grid gap-2 md-gap-3 steps ta-trace">
               <li class="tile row gap-3"><span class="num">01</span><div class="min-w-0"><h3 class="t-title">Thi đầu vào</h3><p class="sub">Một bài thi nhỏ để biết trình độ của bạn.</p></div></li>
               <li class="tile row gap-3"><span class="num">02</span><div class="min-w-0"><h3 class="t-title">Học thử miễn phí</h3><p class="sub">Học thử 1 buổi, hoàn toàn miễn phí.</p></div></li>
               <li class="tile row gap-3"><span class="num">03</span><div class="min-w-0"><h3 class="t-title">Học chính thức</h3><p class="sub">Vào lớp phù hợp và bắt đầu lên cấp.</p></div></li>
@@ -261,18 +261,18 @@
           <div class="form-card">
             <h3 class="form-title">Đăng ký học thử</h3>
             <p role="status" class="success" id="form-success" hidden><svg class="ic ok" width="28" height="28"><use href="#i-check"/></svg>Đã nhận. ThinkAlgo sẽ nhắn Zalo cho bạn sớm.</p>
-            <form id="trial-form" class="grid gap-3 c-gap" novalidate>
-              <label class="field">Tên
-                <input name="name" type="text" autocomplete="name" required maxlength="60" placeholder="Tên phụ huynh hoặc học sinh" class="c-field">
-                <span id="err-name" role="alert" class="err" hidden>Bạn nhập giúp tên nhé.</span>
+            <form id="trial-form" class="ta-form grid gap-3 c-gap" novalidate>
+              <label class="ta-field-group"><span class="ta-label">Tên</span>
+                <input name="name" type="text" autocomplete="name" required maxlength="60" placeholder="Tên phụ huynh hoặc học sinh" class="ta-field c-field">
+                <span id="err-name" role="alert" class="ta-field-group__error err" hidden>Bạn nhập giúp tên nhé.</span>
               </label>
-              <label class="field">SĐT Zalo
-                <input name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="09xx xxx xxx" class="c-field">
-                <span id="err-phone" role="alert" class="err" hidden>Số điện thoại chưa đúng, bạn kiểm tra lại giúp nhé.</span>
+              <label class="ta-field-group"><span class="ta-label">SĐT Zalo</span>
+                <input name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="09xx xxx xxx" class="ta-field c-field">
+                <span id="err-phone" role="alert" class="ta-field-group__error err" hidden>Số điện thoại chưa đúng, bạn kiểm tra lại giúp nhé.</span>
               </label>
               <!-- honeypot -->
               <div aria-hidden="true" class="hp"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-              <button type="submit" class="btn w-full" id="submit-btn" data-label-sending="Đang gửi..."><span>Đăng ký học thử</span></button>
+              <button type="submit" class="btn ta-button ta-button--primary w-full" id="submit-btn" data-label-sending="Đang gửi..."><span>Đăng ký học thử</span></button>
               <p role="alert" class="send-err" id="err-send" hidden>Chưa gửi được. Thông tin của bạn vẫn còn đây, bạn thử lại hoặc nhắn Zalo trực tiếp nhé.</p>
               <p class="privacy">Thông tin chỉ dùng để nhắn Zalo tư vấn học thử.</p>
             </form>
@@ -344,7 +344,7 @@
   <!-- Mobile bottom bar -->
   <div class="bottom-bar">
     <a class="btn btn-outline" href="https://zalo.me/" target="_blank" rel="noopener noreferrer" data-zalo="chat"><svg class="ic" width="20" height="20"><use href="#i-chat"/></svg>Chat Zalo</a>
-    <a class="btn" href="#enroll-form">Học thử</a>
+    <a class="btn btn-outline" href="#enroll-form">Học thử</a>
   </div>
 
   <!-- Desktop floating Zalo button -->
