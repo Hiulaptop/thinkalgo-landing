@@ -9,7 +9,7 @@ Trang landing tĩnh, host thẳng trên GitHub Pages — không cần build.
 - `brand-guideline/` (EN) và `vi/brand-guideline/` (VI) — hướng dẫn thương hiệu tĩnh, 78 mục và 43 mẫu mỗi ngôn ngữ. Hai trang dùng chung `assets/brand-guideline/brand.css`, chín tệp WOFF2 và ba giấy phép SIL OFL 1.1 tại `assets/brand-guideline/fonts/`. Mở trực tiếp từng `index.html` để xem ngoại tuyến. Các mẫu không chạy JavaScript hoặc gửi dữ liệu.
 - `assets/` — logo gốc (bản đứng, bản ngang ghép từ file gốc, biểu tượng riêng); `favicon.png`, `og.png` — icon và ảnh chia sẻ
 
-Trang chủ dùng bảng sáng. Guideline theo chế độ sáng/tối của hệ thống, dùng UI kit 1.1.0 và kiểu LMS. Đối chiếu PDF gốc `thinkalgo-brand-guideline-1.pdf` (40 trang, SHA-256 `BE0E36CDC38248407B18434F032B75C3F2A0089FEBCEBCC24E7DB20494F00C5F`) theo số trang vì số phiên bản trên bìa, chân trang và metadata khác nhau. Dùng logo gốc trên trắng và nền phẳng khi thiếu ảnh gradient gốc.
+Trang chủ dùng bảng sáng. Guideline theo chế độ sáng/tối của hệ thống, dùng UI kit 1.1.0 và kiểu LMS. Đối chiếu PDF gốc `ThinkAlgo-Brand-Guideline-v5.pdf` (40 trang, SHA-256 `8EE771F6E794B62F241B62F4AF0CE0542D840A936CB60E372488A15F441D92C3`) theo số trang vì số phiên bản trên bìa, chân trang và metadata khác nhau. Dùng logo gốc trên trắng và nền phẳng khi thiếu ảnh gradient gốc.
 
 ## Tái tạo guideline ngày 20/12/2026
 
