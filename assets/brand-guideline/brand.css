@@ -3868,3 +3868,57 @@ td > .cYMd2W_stack:has(.cYMd2W_grantItem) {
 .t160_tile{background:#fff;border:1px solid var(--edu-border)}
 .t160_night{background:#1b2133}
 .t160_night img{filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff)}
+.cc_demo{display:grid;gap:16px;max-width:420px;margin-top:24px}
+.cc_note{margin:0;color:var(--edu-text-muted);font-size:14px}
+.cc_board p{margin:0}
+.cc_lamp { flex: none; box-sizing: border-box; width: 20px; height: 20px; border: 2px solid var(--brand-night-200); border-radius: 50%; background: var(--edu-secondary); transition: background-color var(--edu-motion-fast) var(--edu-ease), box-shadow var(--edu-motion-fast) var(--edu-ease); }
+.cc_lamp[data-state='on'] { border-color: var(--edu-secondary-foreground); background: var(--edu-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--edu-primary) 35%, transparent); }
+.cc_lamp[data-state='socket'] { border: 1.5px dashed var(--edu-trace-off); }
+.cc_lamp[data-state='miss'] { border-style: dashed; border-color: var(--brand-gold-100); }
+.cc_night { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px 14px; border-radius: var(--edu-radius-panel); background: var(--edu-secondary); color: var(--edu-secondary-foreground); font-size: 14px; line-height: 1.55; }
+.cc_branches { position: relative; display: grid; gap: 10px; padding: 12px 0 0 22px; }
+.cc_branches::before { content: ''; position: absolute; left: 6px; top: 9px; bottom: 26px; width: 3px; background: var(--edu-trace-off); }
+.cc_branches::after { content: ''; position: absolute; left: 2px; top: -1px; box-sizing: border-box; width: 11px; height: 11px; border: 2.5px solid var(--edu-trace-off); border-radius: 50%; }
+.cc_branch { --wire: var(--edu-trace-off); position: relative; display: flex; gap: 12px; padding: 3px 10px; border-radius: 999px; background: linear-gradient(var(--wire), var(--wire)) center / 100% 3px no-repeat; }
+.cc_branch::before { content: ''; position: absolute; left: -15.5px; top: calc(50% - 15.5px); width: 16.5px; height: 16.5px; background: linear-gradient(to top right, transparent calc(50% - 1.5px), var(--wire) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px)); }
+.cc_branch[data-on] { --wire: var(--brand-night-100); }
+.cc_branch[data-hot] { outline: 2px solid var(--edu-accent); outline-offset: 1px; }
+.cc_tray { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 40px; padding: 6px 10px; border: 1.5px dashed var(--edu-trace-off); border-radius: var(--edu-radius); }
+.cc_tray[data-hot] { border: 2px solid var(--edu-accent); }
+.cc_tray strong { margin-right: 4px; }
+.cc_tally { display: flex; flex-wrap: wrap; gap: 6px 20px; font-weight: 700; }
+.cc_chip { justify-self: center; padding: 8px 18px; border: 2px solid var(--brand-night-200); border-radius: 6px; font: 600 16px/1.4 var(--edu-font-mono); font-variant-ligatures: none; white-space: nowrap; }
+.cc_outs { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin-top: -14px; }
+.cc_out { --wire: var(--edu-trace-off); --bend: linear-gradient(to bottom right, transparent calc(50% - 1.5px), var(--wire) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px)); position: relative; display: grid; align-content: start; justify-items: center; gap: 3px; padding-top: 36px; text-align: center; }
+.cc_out[data-on] { --wire: var(--brand-night-100); }
+.cc_out::before { content: ''; position: absolute; left: calc(50% - 1.5px); top: 0; width: 3px; height: 38px; background: var(--wire); }
+.cc_out:first-child::before, .cc_out:last-child::before { top: 25px; height: 13px; }
+.cc_out:first-child::after, .cc_out:last-child::after { content: ''; position: absolute; left: calc(50% - 1.5px); top: 0; width: calc((var(--n) - 1) * 50% - 16px); height: 27px; background: var(--bend) right 0 top 0 / 14px 14px no-repeat, linear-gradient(var(--wire), var(--wire)) 13px 12px / calc(100% - 26px) 3px no-repeat, var(--bend) left 0 bottom 0 / 14px 14px no-repeat; }
+.cc_out:last-child::after { left: auto; right: calc(50% - 1.5px); transform: scaleX(-1); }
+.cc_out .cc_lamp { width: 26px; height: 26px; margin-bottom: 4px; }
+.cc_out[data-bad] span { padding: 1px 8px; border-radius: 6px; background: var(--edu-warning); color: var(--edu-warning-ink); font-weight: 700; }
+.cc_row { position: relative; display: flex; justify-content: space-evenly; align-items: center; gap: 4px; }
+.cc_row::before { content: ''; position: absolute; inset-inline: 0; top: calc(50% - 1.5px); height: 3px; background: var(--brand-night-100); }
+.cc_row .cc_lamp { position: relative; flex: 0 1 28px; width: auto; height: auto; aspect-ratio: 1; }
+.cc_trace { display: flex; align-items: center; min-width: 0; height: 24px; }
+.cc_trace span { position: relative; display: flex; flex: 1; align-items: center; }
+.cc_trace span:last-child { flex: none; }
+.cc_trace span::after { content: ''; flex: 1; height: 3px; background: var(--edu-trace-off); }
+.cc_trace span:last-child::after { display: none; }
+.cc_trace span[data-state='done']::after { background: var(--edu-trace); }
+.cc_trace b { box-sizing: border-box; flex: none; width: 14px; height: 14px; border: 2px solid var(--edu-trace-off); border-radius: 50%; background: var(--edu-surface); transition: background-color var(--edu-motion-fast) var(--edu-ease), border-color var(--edu-motion-fast) var(--edu-ease); }
+.cc_trace [data-state='done'] b { border-color: var(--edu-trace); background: var(--edu-trace); }
+.cc_trace [data-state='now'] b { width: 20px; height: 20px; border-color: var(--edu-trace); background: var(--edu-primary); box-shadow: 0 0 0 3px var(--edu-trace-halo); }
+.cc_board { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 24px 10px 20px; border: 1.5px solid var(--edu-border-control); border-radius: var(--edu-radius-panel); background:
+  radial-gradient(circle at 12px 12px, transparent 2px, var(--edu-border-control) 2.5px 4px, transparent 4.5px),
+  radial-gradient(circle at calc(100% - 12px) 12px, transparent 2px, var(--edu-border-control) 2.5px 4px, transparent 4.5px),
+  radial-gradient(circle at 12px calc(100% - 12px), transparent 2px, var(--edu-border-control) 2.5px 4px, transparent 4.5px),
+  radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), transparent 2px, var(--edu-border-control) 2.5px 4px, transparent 4.5px), var(--edu-surface); }
+@media (max-width: 520px) {
+  .cc_night { padding: 14px 10px; }
+  .cc_branches .cc_lamp, .cc_tray .cc_lamp { width: 16px; height: 16px; }
+  .cc_branch { gap: 8px; padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc_lamp, .cc_trace b { transition: none; }
+}
