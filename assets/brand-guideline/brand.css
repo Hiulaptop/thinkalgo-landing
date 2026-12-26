@@ -3862,3 +3862,4 @@ td > .cYMd2W_stack:has(.cYMd2W_grantItem) {
 .kit-demo .icons span{display:grid;justify-items:center;gap:4px;min-width:72px}
 #sample-feedback :is(.ta-field,.ta-button){min-width:130px}
 #sample-dialog .ta-ask__panel{animation:none}
+.o5pVIq_status[data-status=approved-not-implemented]{background:var(--edu-info);color:var(--edu-info-ink)}
