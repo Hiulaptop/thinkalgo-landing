@@ -3980,3 +3980,18 @@ td > .cYMd2W_stack:has(.cYMd2W_grantItem) {
 .cYMd2W_moreDemo{display:grid;justify-self:end;min-width:180px;padding:8px;border:var(--edu-border-width) solid var(--edu-border);border-radius:var(--edu-radius-panel);background:var(--edu-surface)}
 .cYMd2W_moreDemo>a{display:flex;align-items:center;min-height:44px;padding:0 8px;color:var(--edu-ink);text-decoration:none}
 :is(.cYMd2W_rail,.cYMd2W_barDemo,.cYMd2W_drawerDemo) :focus-visible{outline:3px solid var(--edu-focus);outline-offset:2px}
+/* T-180 header */
+.FJYHRW_header{container-type:inline-size;display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;padding:8px 16px;background:var(--edu-surface);color:var(--edu-ink);border:1px solid var(--edu-border)}
+.FJYHRW_header img{flex:none;height:auto;margin-right:8px;background:white;padding:4px}
+.FJYHRW_key{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 12px;border:1px solid var(--edu-border-control);border-bottom-width:4px;border-radius:var(--edu-radius-panel);background:var(--edu-surface);color:var(--edu-ink);font-weight:700;text-decoration:none}
+.FJYHRW_key[data-on]{background:var(--edu-ink);border-color:var(--edu-ink);border-bottom-color:var(--edu-border-control);color:var(--edu-surface)}
+.FJYHRW_key[data-on]::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--edu-primary)}
+.FJYHRW_stats{display:inline-flex;gap:8px;margin-left:auto}
+.FJYHRW_stat{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 12px;border-radius:999px;background:var(--edu-surface-muted);font-weight:700;font-variant-numeric:tabular-nums}
+.FJYHRW_stat[data-today] svg{fill:var(--edu-primary);color:var(--edu-link)}
+.FJYHRW_level{display:inline-grid;place-content:center;width:24px;height:24px;background:var(--edu-ink);color:var(--edu-surface);font-size:12px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.FJYHRW_xp{display:block;width:48px;height:8px;border-radius:4px;background:var(--edu-border);overflow:hidden}
+.FJYHRW_xp i{display:block;width:64%;height:100%;background:var(--edu-ink)}
+@container (max-width:1023px){.FJYHRW_wide{display:none!important}}
+@container (max-width:820px){.FJYHRW_key{padding:0}.FJYHRW_key span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.FJYHRW_key[data-on]::after{display:none}}
+@container (max-width:479px){.FJYHRW_stats{flex-basis:100%;margin-left:0}}
