@@ -3941,3 +3941,15 @@ td > .cYMd2W_stack:has(.cYMd2W_grantItem) {
 .cw_loop span b::after { right: 2px; }
 .cw_loop span u { display: block; }
 .cw_loop span[data-miss] b { border: 2px dashed var(--edu-warning-ink); border-top: 0; background: var(--edu-warning); }
+/* T-177 */
+.FJYHRW_classBar{--class-bar:var(--edu-secondary);--edu-focus:var(--edu-accent);display:flex;align-items:center;gap:4px 24px;min-width:0;min-height:64px;padding:8px 16px;background:var(--class-bar);color:var(--edu-secondary-foreground)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .FJYHRW_classBar{--class-bar:var(--edu-surface)}}
+:root[data-theme="dark"] .FJYHRW_classBar{--class-bar:var(--edu-surface)}
+.FJYHRW_classBar .FJYHRW_classBarBack{flex:none;display:inline-flex;align-items:center;min-height:44px;color:var(--brand-night-100);text-decoration:underline;text-underline-offset:4px}
+.FJYHRW_classBarName{display:grid;min-width:0;padding-inline-start:24px;border-inline-start:2px solid var(--edu-primary);line-height:1.35;overflow-wrap:anywhere}
+.FJYHRW_classBarName a{color:inherit;font:700 20px/1.3 var(--edu-font-heading);word-spacing:normal;text-decoration:none}
+.FJYHRW_classBarName a:hover{text-decoration:underline;text-underline-offset:4px}
+.FJYHRW_classBarName span{font-size:14px;color:var(--brand-night-100)}
+.FJYHRW_classBar :focus-visible{outline:3px solid var(--edu-focus);outline-offset:3px}
+.cYMd2W_phone .FJYHRW_classBar{display:grid;gap:0;padding-bottom:12px}
+.cYMd2W_phone .FJYHRW_classBarName{padding-inline-start:12px}
