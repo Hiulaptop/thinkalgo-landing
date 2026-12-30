@@ -3651,10 +3651,13 @@ td > .cYMd2W_stack:has(.cYMd2W_grantItem) {
 .gm_cards input{position: absolute;inset: 0;width: 100%;height: 100%;margin: 0;opacity: 0;cursor: pointer}
 .gm_cards code{font: 600 20px/1.2 var(--edu-font-mono);white-space: nowrap}
 .gm_cards span{color: var(--edu-text-muted);font-size: 14px;line-height: 1.5}
+.gm_cards label:has(> code){flex-wrap: wrap;align-content: center;row-gap: 0;padding-right: 34px}
+.gm_cards code + span{flex: 1 1 min-content;overflow-wrap: break-word}
 .gm_cards label:hover{background: var(--edu-surface-muted)}
 .gm_cards label:has(:checked){border-color: var(--edu-brand-ink);background: var(--edu-primary);color: var(--edu-brand-ink)}
 .gm_cards label:has(:checked) span{color: var(--edu-brand-ink)}
 .gm_cards label:has(:checked)::after{content: '✓';margin-left: auto;font-weight: 700}
+.gm_cards label:has(> code):has(:checked)::after{position: absolute;right: 14px}
 .gm_cards label:has(:focus-visible){outline: 3px solid var(--edu-focus);outline-offset: 3px}
 .gm_cards label:has(:disabled),.gm_cards label:has(:disabled) input{cursor: default}
 .gm_foot{position: sticky;bottom: 0;z-index: 3;display: grid;gap: 12px;margin-inline: -16px;padding: 16px 16px calc(16px + env(safe-area-inset-bottom));border-top: 1px solid var(--edu-border);background: var(--edu-canvas)}
